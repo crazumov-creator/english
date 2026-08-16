@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EnglishFast">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>
+English Fast — курс английского</title>
+<style>
+:root{
+  --bg:#0f1115; --bg2:#161a21; --card:#1b2029; --card2:#222834;
+  --line:#2c3442; --tx:#e8ecf3; --tx2:#9aa6b8; --tx3:#6b7789;
+  --ac:#4f8cff; --ac2:#3a6fd8; --ok:#37c98b; --bad:#f2555a; --warn:#f6b93b;
+  --r:14px; --sh:0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--tx);
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  padding-bottom:78px; overscroll-behavior-y:contain;
+}
+h1,h2,h3{line-height:1.25;margin:0 0 10px}
+h1{font-size:24px} h2{font-size:20px} h3{font-size:17px}
+p{margin:0 0 10px}
+b,strong{color:#fff}
+.wrap{max-width:820px;margin:0 auto;padding:14px 14px 24px}
+header.top{
+  position:sticky;top:0;z-index:40;background:rgba(15,17,21,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)
+}
+.top-in{max-width:820px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.logo{font-weight:700;letter-spacing:.3px;font-size:16px}
+.logo span{color:var(--ac)}
+.spacer{flex:1}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--tx2);white-space:nowrap}
+.pill b{color:var(--tx)}
+
+nav.tabs{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:rgba(22,26,33,.97);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom))
+}
+nav.tabs button{
+  flex:1;background:none;border:0;color:var(--tx3);font:inherit;font-size:11px;
+  padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;border-radius:10px
+}
+nav.tabs button .ic{font-size:19px;line-height:1}
+nav.tabs button.on{color:var(--ac)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 12px}
+.card.tight{padding:12px}
+.muted{color:var(--tx2)} .dim{color:var(--tx3)}
+.small{font-size:13px}
+.row{display:flex;gap:10px;align-items:center}
+.row.wrap{flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+
+button.btn{
+  background:var(--ac);color:#fff;border:0;border-radius:12px;padding:13px 18px;
+  font:inherit;font-weight:600;cursor:pointer;transition:.15s;width:100%
+}
+button.btn:hover{background:var(--ac2)}
+button.btn:disabled{opacity:.45;cursor:default}
+button.btn.ghost{background:var(--card2);color:var(--tx);border:1px solid var(--line)}
+button.btn.ghost:hover{background:#2a313e}
+button.btn.sm{padding:9px 14px;font-size:14px;width:auto}
+button.btn.ok{background:var(--ok)} button.btn.bad{background:var(--bad)}
+button.btn.warnb{background:var(--warn);color:#2a2000}
+
+.opt{
+  display:block;width:100%;text-align:left;background:var(--card2);border:1.5px solid var(--line);
+  color:var(--tx);border-radius:12px;padding:13px 15px;font:inherit;margin:0 0 9px;cursor:pointer;transition:.12s
+}
+.opt:hover{border-color:#42506a}
+.opt.sel{border-color:var(--ac);background:#1e2b45}
+.opt.ok{border-color:var(--ok);background:#132c22}
+.opt.bad{border-color:var(--bad);background:#2e1719}
+.opt.dis{opacity:.55;cursor:default}
+
+input.txt, select.txt{
+  width:100%;background:var(--card2);border:1.5px solid var(--line);color:var(--tx);
+  border-radius:12px;padding:13px 15px;font:inherit
+}
+input.txt:focus, select.txt:focus{outline:0;border-color:var(--ac)}
+
+.chip{
+  background:var(--card2);border:1.5px solid var(--line);color:var(--tx);border-radius:10px;
+  padding:9px 13px;font:inherit;cursor:pointer;transition:.12s
+}
+.chip:hover{border-color:#42506a}
+.chip.used{opacity:.25;cursor:default}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.slot{
+  min-height:56px;background:#12161d;border:1.5px dashed var(--line);border-radius:12px;
+  padding:10px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px
+}
+
+.bar{height:8px;background:#12161d;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),#7ab0ff);transition:.4s}
+.bar.thin{height:5px}
+
+.wordrow{
+  display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)
+}
+.wordrow:last-child{border-bottom:0}
+.wordrow .en{font-weight:600;font-size:17px}
+.wordrow .tr{color:var(--warn);font-size:13px}
+.wordrow .ru{color:var(--tx2);font-size:14px}
+.spk{
+  background:var(--card2);border:1px solid var(--line);color:var(--ac);border-radius:10px;
+  width:40px;height:40px;flex:0 0 40px;font-size:17px;cursor:pointer
+}
+.spk:hover{background:#2a313e}
+
+.lescard{
+  display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);padding:13px;margin-bottom:10px;cursor:pointer;transition:.15s
+}
+.lescard:hover{border-color:#42506a;transform:translateY(-1px)}
+.lescard.done{border-color:#25503c}
+.lescard .num{
+  width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:var(--card2);
+  display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--tx2);font-size:14px
+}
+.lescard.done .num{background:#12321f;color:var(--ok)}
+.lescard .t{flex:1;min-width:0}
+.lescard .t b{display:block;font-size:15px;color:var(--tx)}
+.lescard .t span{font-size:13px;color:var(--tx3)}
+
+.stage-h{margin:20px 0 10px;display:flex;align-items:center;gap:10px}
+.stage-h b{font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--tx3)}
+.stage-h .ln{flex:1;height:1px;background:var(--line)}
+
+.gram{background:#141b26;border-left:3px solid var(--ac);border-radius:0 12px 12px 0;padding:13px 15px;margin:0 0 12px}
+.gram h3{margin:0 0 8px;color:#cfe1ff}
+.gram table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.gram td{padding:6px 8px;border-bottom:1px solid #222b3a;vertical-align:top}
+.gram td:first-child{color:var(--warn);white-space:nowrap;font-weight:600}
+.ex{background:#12161d;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px}
+.ex .e{color:#fff} .ex .r{color:var(--tx2);font-size:13px}
+
+.fb{border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px}
+.fb.ok{background:#12291f;border:1px solid #235c40;color:#8fe8bb}
+.fb.bad{background:#2a1518;border:1px solid #6b2a2f;color:#ffb3b6}
+
+.big{font-size:30px;font-weight:700;text-align:center;margin:6px 0}
+.center{text-align:center}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center}
+.stat b{display:block;font-size:22px} .stat span{font-size:12px;color:var(--tx3)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--card2);color:var(--tx2);border:1px solid var(--line)}
+.tag.new{background:#1e2b45;color:#9dc0ff;border-color:#2f4a7a}
+.tag.simp{background:#2e2713;color:#f0cd7b;border-color:#5b4a1c}
+hr.sep{border:0;border-top:1px solid var(--line);margin:16px 0}
+.hide{display:none!important}
+.fade{animation:f .22s ease}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.link{color:var(--ac);cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="logo">English<span>Fast</span></div>
+    <div class="spacer"></div>
+    <div class="pill" id="pStreak">🔥 <b>0</b></div>
+    <div class="pill" id="pWords">📘 <b>0</b></div>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+  <div class="card" id="boot">
+    <h3>Загрузка…</h3>
+    <p class="small muted">Если этот текст остался на экране — приложение открыто не в браузере, а во встроенном просмотрщике (например, внутри Telegram). Сохрани файл в память телефона и открой его через Chrome или Safari.</p>
+  </div>
+  <noscript>
+    <div class="card"><h3>Не выполняется JavaScript</h3>
+    <p class="small muted">Открой файл в обычном браузере (Chrome, Edge, Safari) — во встроенных просмотрщиках мессенджеров скрипты отключены.</p></div>
+  </noscript>
+</main>
+
+<nav class="tabs" id="tabs">
+  <button data-v="home" class="on"><span class="ic">🏠</span>Сегодня</button>
+  <button data-v="lessons"><span class="ic">📚</span>Уроки</button>
+  <button data-v="review"><span class="ic">🔁</span>Повторение</button>
+  <button data-v="stats"><span class="ic">📈</span>Прогресс</button>
+  <button data-v="settings"><span class="ic">⚙️</span>Ещё</button>
+</nav>
+
+<script>
+/* Если что-то упадёт — показать причину на экране, а не пустоту */
+window.addEventListener('error', function(ev){
+  var a = document.getElementById('app');
+  if(!a) return;
+  a.innerHTML = '<div class="card"><h3>Ошибка в приложении</h3>'
+    + '<p class="small">' + String(ev.message || ev.error || 'неизвестная ошибка')
+    + '<br>строка ' + (ev.lineno || '?') + '</p>'
+    + '<p class="small muted">Покажи этот текст Claude — по нему сразу видно, что чинить.</p></div>';
+});
+
+/* ============================================================
+   ДАННЫЕ КУРСА
+   Формат урока:
+   {id, stage, title, goal, words:[{en,ru,tr}], grammar:[{h,html}], ex:[...]}
+   Типы упражнений:
+     {t:'choice', q, o:[], a:idx, ex?}   — выбрать вариант
+     {t:'fill',   q, o:[], a:idx, ex?}   — вставить пропуск (___)
+     {t:'listen', en, o:[], a:idx}       — прослушать и выбрать перевод
+     {t:'build',  ru, en}                — собрать предложение из слов
+     {t:'tr',     ru, en, alts:[]}       — перевести (ввод текста)
+   В упрощённом режиме показываются только choice / fill / listen.
+============================================================ */
+
+const STAGES = [
+  {n:0, name:'Этап 0 — Чтение и звуки', sub:'Как английские буквы превращаются в звуки'},
+  {n:1, name:'Этап 1 — Ядро речи', sub:'~300 слов, простое предложение, вопросы'},
+  {n:2, name:'Этап 2 — Настоящее и быт', sub:'скоро'},
+  {n:3, name:'Этап 3 — Прошлое и будущее', sub:'скоро'},
+  {n:4, name:'Этап 4 — Разговор и работа', sub:'скоро'},
+  {n:5, name:'Этап 5 — Беглость и чтение', sub:'скоро'}
+];
+
+const LESSONS = [
+
+/* ================= ЭТАП 0 ================= */
+{
+id:'s0l1', stage:0, title:'Звуки и алфавит', goal:'Научиться читать латинские буквы и не бояться английского текста',
+words:[
+ {en:'a cat', ru:'кот', tr:'э кэт'},
+ {en:'a dog', ru:'собака', tr:'э дог'},
+ {en:'a pen', ru:'ручка', tr:'э пэн'},
+ {en:'a box', ru:'коробка', tr:'э бокс'},
+ {en:'a cup', ru:'чашка', tr:'э кап'},
+ {en:'big', ru:'большой', tr:'биг'},
+ {en:'red', ru:'красный', tr:'рэд'},
+ {en:'hot', ru:'горячий', tr:'хот'},
+ {en:'yes', ru:'да', tr:'йес'},
+ {en:'no', ru:'нет', tr:'ноу'}
+],
+grammar:[
+{h:'Главное правило: в английском пишется одно, читается другое',
+ html:`<p>Это не недостаток языка, а его особенность: написание застыло 500 лет назад, а произношение ушло вперёд. Поэтому <b>каждое слово мы учим сразу со звучанием</b> — нажимай 🔊 у каждого слова и повторяй вслух. Это не «дополнительно», это основной способ учить.</p>
+ <p>Но правила всё же есть, и они покрывают большинство слов. Начнём с самого важного.</p>`},
+{h:'Закрытый слог — гласная читается коротко',
+ html:`<p>Если после гласной идёт согласная и слово на этом заканчивается — гласная читается кратко и «резко».</p>
+ <table>
+ <tr><td>a → «э»</td><td>cat (кэт) — кот, bad (бэд) — плохой, man (мэн) — мужчина</td></tr>
+ <tr><td>e → «э»</td><td>pen (пэн) — ручка, red (рэд) — красный, ten (тэн) — десять</td></tr>
+ <tr><td>i → «и»</td><td>big (биг) — большой, sit (сит) — сидеть, six (сикс) — шесть</td></tr>
+ <tr><td>o → «о»</td><td>hot (хот) — горячий, dog (дог) — собака, box (бокс) — коробка</td></tr>
+ <tr><td>u → «а»</td><td>cup (кап) — чашка, sun (сан) — солнце, bus (бас) — автобус</td></tr>
+ </table>
+ <p class="small muted">Обрати внимание: буква <b>u</b> в закрытом слоге читается как русское «а». Это ломает мозг первую неделю, потом становится автоматом.</p>`},
+{h:'Открытый слог — гласная читается «как в алфавите»',
+ html:`<p>Если после гласной идёт согласная и <b>немая буква e</b> на конце (или гласная в конце слова) — гласная произносится как своё алфавитное имя, а <b>e на конце не читается вообще</b>.</p>
+ <table>
+ <tr><td>a → «эй»</td><td>name (нэйм) — имя, late (лэйт) — поздний, cake (кэйк) — торт</td></tr>
+ <tr><td>e → «и»</td><td>he (хи) — он, we (ви) — мы, these (зииз) — эти</td></tr>
+ <tr><td>i → «ай»</td><td>nine (найн) — девять, time (тайм) — время, like (лайк) — нравиться</td></tr>
+ <tr><td>o → «оу»</td><td>no (ноу) — нет, home (хоум) — дом, note (ноут) — записка</td></tr>
+ <tr><td>u → «ю»</td><td>use (юз) — использовать, cute (кьют) — милый</td></tr>
+ </table>
+ <div class="ex"><div class="e">cut (кат) — резать &nbsp;→&nbsp; cute (кьют) — милый</div><div class="r">Одна немая буква на конце меняет всё слово. Это и есть главный переключатель чтения.</div></div>`},
+{h:'Артикль a / an — «какой-то один»',
+ html:`<p>Перед существительным в единственном числе почти всегда стоит маленькое слово <b>a</b> — оно значит «один какой-то, неважно какой». На русский обычно не переводится.</p>
+ <table>
+ <tr><td>a</td><td>перед согласным звуком: <b>a</b> cat, <b>a</b> dog, <b>a</b> pen</td></tr>
+ <tr><td>an</td><td>перед гласным звуком: <b>an</b> apple (эн эпл) — яблоко, <b>an</b> hour (эн ауэ) — час</td></tr>
+ </table>
+ <p class="small muted">Правило про a/an — по <b>звуку</b>, а не по букве. Поэтому «an hour»: h там не произносится.</p>`}
+],
+ex:[
+ {t:'choice', q:'Как читается слово «cup»?', o:['кап','куп','сап'], a:0, ex:'u в закрытом слоге = «а». Cup — чашка.'},
+ {t:'choice', q:'Как читается слово «name»?', o:['нэйм','нэйме','нам'], a:0, ex:'Открытый слог: a → «эй», конечная e немая.'},
+ {t:'choice', q:'В каком слове гласная читается как в алфавите («ай»)?', o:['nine','big','six'], a:0, ex:'nine (найн) — есть немая e на конце. Big и six — закрытый слог, «и».'},
+ {t:'fill', q:'___ apple — яблоко', o:['an','a','the'], a:0, ex:'apple начинается с гласного звука → an.'},
+ {t:'fill', q:'___ dog — собака', o:['a','an','no'], a:0, ex:'dog начинается с согласного звука → a.'},
+ {t:'listen', en:'a red cup', o:['красная чашка','большая коробка','горячая собака'], a:0},
+ {t:'listen', en:'a big cat', o:['большой кот','маленькая ручка','красный автобус'], a:0},
+ {t:'choice', q:'Что означает «hot»?', o:['горячий','холодный','высокий'], a:0},
+ {t:'build', ru:'большой красный кот (артикль впереди)', en:'a big red cat'},
+ {t:'tr', ru:'горячая чашка', en:'a hot cup', alts:['hot cup']}
+]
+},
+
+{
+id:'s0l2', stage:0, title:'Буквосочетания: th, sh, ch и другие', goal:'Читать связки букв, которых нет в русском',
+words:[
+ {en:'this', ru:'этот, это', tr:'зис'},
+ {en:'that', ru:'тот, то', tr:'зэт'},
+ {en:'thank you', ru:'спасибо', tr:'сэнк ю'},
+ {en:'she', ru:'она', tr:'ши'},
+ {en:'shop', ru:'магазин', tr:'шоп'},
+ {en:'chair', ru:'стул', tr:'чэа'},
+ {en:'child', ru:'ребёнок', tr:'чайлд'},
+ {en:'phone', ru:'телефон', tr:'фоун'},
+ {en:'what', ru:'что', tr:'уот'},
+ {en:'where', ru:'где', tr:'уэа'},
+ {en:'who', ru:'кто', tr:'ху'},
+ {en:'black', ru:'чёрный', tr:'блэк'},
+ {en:'thing', ru:'вещь', tr:'синг'},
+ {en:'know', ru:'знать', tr:'ноу'},
+ {en:'work', ru:'работа; работать', tr:'уёк'}
+],
+grammar:[
+{h:'th — звук, которого нет в русском',
+ html:`<p>Кончик языка между зубами, и выдох. Получается что-то между «з» и «в» (звонкий) или между «с» и «ф» (глухой).</p>
+ <table>
+ <tr><td>звонкий th</td><td>this (зис) — это, that (зэт) — то, the (зэ) — определённый артикль, they (зэй) — они</td></tr>
+ <tr><td>глухой th</td><td>thank (сэнк) — благодарить, think (синк) — думать, three (сри) — три</td></tr>
+ </table>
+ <p class="small muted">Русские говорят «зис» и «сэнк ю» — вас поймут везде. Но если сразу приучишь язык к позиции между зубами, акцент будет заметно чище. Потрать на это 2 минуты сейчас.</p>`},
+{h:'Остальные сочетания — простые',
+ html:`<table>
+ <tr><td>sh → ш</td><td>she (ши) — она, shop (шоп) — магазин, English (инглиш)</td></tr>
+ <tr><td>ch → ч</td><td>chair (чэа) — стул, child (чайлд) — ребёнок, much (мач) — много</td></tr>
+ <tr><td>ph → ф</td><td>phone (фоун) — телефон, photo (фоуто) — фото</td></tr>
+ <tr><td>ck → к</td><td>black (блэк) — чёрный, back (бэк) — назад</td></tr>
+ <tr><td>ng → носовое «н»</td><td>thing (синг) — вещь, morning (моонинг) — утро</td></tr>
+ <tr><td>wh → у / х</td><td>what (уот), where (уэа), when (уэн), но: who (ху), whose (хуз)</td></tr>
+ <tr><td>kn → н</td><td>know (ноу) — знать, knife (найф) — нож. Буква k молчит</td></tr>
+ <tr><td>wr → р</td><td>write (райт) — писать, wrong (ронг) — неправильный</td></tr>
+ </table>`},
+{h:'Буква r после гласной — британцы её не произносят',
+ html:`<p>В британском варианте r в конце слова или перед согласной не звучит — она просто удлиняет гласную. В американском — звучит, слегка «рычаще».</p>
+ <div class="ex"><div class="e">car → бр. «каа», ам. «кар»</div><div class="r">work → «уёк» / «уёрк», girl → «гёл» / «гёрл»</div></div>
+ <p class="small muted">Оба варианта правильные. Выбери любой и держись его — важнее последовательность, чем выбор.</p>`}
+],
+ex:[
+ {t:'choice', q:'Как читается «this»?', o:['зис','тхис','тис'], a:0, ex:'th здесь звонкое, ближе к «з».'},
+ {t:'choice', q:'Как читается «who»?', o:['ху','уо','вхо'], a:0, ex:'who — исключение: wh читается как «х».'},
+ {t:'choice', q:'В каком слове первая буква не читается?', o:['know','chair','shop'], a:0, ex:'kn → «н», k молчит: know = «ноу».'},
+ {t:'choice', q:'«where» означает…', o:['где','что','кто'], a:0},
+ {t:'choice', q:'«child» означает…', o:['ребёнок','стул','холод'], a:0},
+ {t:'listen', en:'thank you', o:['спасибо','пожалуйста','извините'], a:0},
+ {t:'listen', en:'this chair', o:['этот стул','тот телефон','её магазин'], a:0},
+ {t:'listen', en:'a black phone', o:['чёрный телефон','белая вещь','большой магазин'], a:0},
+ {t:'build', ru:'этот чёрный телефон', en:'this black phone'},
+ {t:'tr', ru:'спасибо', en:'thank you', alts:['thanks']}
+]
+},
+
+{
+id:'s0l3', stage:0, title:'Долгие гласные и ударение', goal:'Дочитать таблицу чтения до конца и получить самостоятельность',
+words:[
+ {en:'see', ru:'видеть', tr:'си'},
+ {en:'need', ru:'нуждаться, надо', tr:'нид'},
+ {en:'read', ru:'читать', tr:'рид'},
+ {en:'speak', ru:'говорить', tr:'спик'},
+ {en:'book', ru:'книга', tr:'бук'},
+ {en:'good', ru:'хороший', tr:'гуд'},
+ {en:'food', ru:'еда', tr:'фууд'},
+ {en:'house', ru:'дом (здание)', tr:'хаус'},
+ {en:'now', ru:'сейчас', tr:'нау'},
+ {en:'day', ru:'день', tr:'дэй'},
+ {en:'money', ru:'деньги', tr:'мани'},
+ {en:'people', ru:'люди', tr:'пипл'},
+ {en:'water', ru:'вода', tr:'уотэ'},
+ {en:'car', ru:'машина', tr:'каа'},
+ {en:'girl', ru:'девушка, девочка', tr:'гёл'},
+ {en:'boy', ru:'мальчик, парень', tr:'бой'}
+],
+grammar:[
+{h:'Пары гласных — самые частые',
+ html:`<table>
+ <tr><td>ee → «и» долгое</td><td>see (си), need (нид), three (сри), week (уик)</td></tr>
+ <tr><td>ea → «и» долгое</td><td>read (рид), speak (спик), tea (ти), eat (ит)</td></tr>
+ <tr><td>oo → «у»</td><td>book (бук) — коротко, food (фууд) — долго. Точную длину слушай ушами</td></tr>
+ <tr><td>ou / ow → «ау»</td><td>house (хаус), about (эбаут), now (нау), how (хау)</td></tr>
+ <tr><td>ow → «оу»</td><td>know (ноу), show (шоу), low (лоу). Да, ow читается двумя способами</td></tr>
+ <tr><td>ai / ay → «эй»</td><td>rain (рэйн) — дождь, day (дэй) — день, say (сэй) — сказать</td></tr>
+ <tr><td>oi / oy → «ой»</td><td>boy (бой), point (пойнт) — точка</td></tr>
+ <tr><td>oo + r → «оо»</td><td>door (доо) — дверь, floor (флоо) — пол</td></tr>
+ </table>`},
+{h:'Гласная + r = долгий звук',
+ html:`<table>
+ <tr><td>ar → «аа»</td><td>car (каа) — машина, park (паак) — парк</td></tr>
+ <tr><td>or → «оо»</td><td>short (шоот) — короткий, sport (споот)</td></tr>
+ <tr><td>er / ir / ur → «ё»</td><td>her (хё) — её, girl (гёл), turn (тён) — поворот</td></tr>
+ </table>`},
+{h:'Ударение — половина понятности',
+ html:`<p>В английском ударный слог произносится заметно сильнее, а <b>безударные гласные схлопываются в невнятное «э»</b>. Это называется «шва» — самый частый звук языка.</p>
+ <div class="ex"><div class="e">water = <b>УО</b>тэ, не «уотЭр» &nbsp;·&nbsp; money = <b>МА</b>ни &nbsp;·&nbsp; people = <b>ПИ</b>пл</div><div class="r">Если ставить ударение не туда, носитель может не узнать даже знакомое слово. Поэтому всегда слушай 🔊, а не додумывай по буквам.</div></div>
+ <p><b>Ты закончил этап чтения.</b> Дальше каждое новое слово идёт с транскрипцией и озвучкой, и правила выше будут работать на тебя автоматически.</p>`}
+],
+ex:[
+ {t:'choice', q:'Как читается «food»?', o:['фууд','фоод','фод'], a:0, ex:'oo → «у».'},
+ {t:'choice', q:'Как читается «house»?', o:['хаус','хоусэ','хусе'], a:0, ex:'ou → «ау», конечная e немая.'},
+ {t:'choice', q:'В каком слове ow читается как «оу», а не «ау»?', o:['know','now','how'], a:0, ex:'know = «ноу». Now и how = «нау», «хау».'},
+ {t:'choice', q:'«money» — где ударение?', o:['МА-ни','ма-НИ','оба варианта'], a:0, ex:'Ударение на первый слог, второй схлопывается.'},
+ {t:'choice', q:'«people» означает…', o:['люди','человек','народный'], a:0},
+ {t:'listen', en:'I need water', o:['мне нужна вода','я вижу дом','у меня есть деньги'], a:0},
+ {t:'listen', en:'a good book', o:['хорошая книга','плохой день','большая машина'], a:0},
+ {t:'listen', en:'a big house', o:['большой дом','маленькая машина','хорошая еда'], a:0},
+ {t:'build', ru:'хорошая еда', en:'good food'},
+ {t:'build', ru:'большая машина', en:'a big car'},
+ {t:'tr', ru:'хорошая книга', en:'a good book', alts:['good book']}
+]
+},
+
+/* ================= ЭТАП 1 ================= */
+{
+id:'s1l1', stage:1, title:'Я есть, ты есть: глагол to be', goal:'Представиться и сказать, кто ты',
+words:[
+ {en:'I', ru:'я', tr:'ай'},
+ {en:'you', ru:'ты, вы', tr:'ю'},
+ {en:'he', ru:'он', tr:'хи'},
+ {en:'she', ru:'она', tr:'ши'},
+ {en:'it', ru:'оно (предмет, животное)', tr:'ит'},
+ {en:'we', ru:'мы', tr:'уи'},
+ {en:'they', ru:'они', tr:'зэй'},
+ {en:'am', ru:'есть (для I)', tr:'эм'},
+ {en:'is', ru:'есть (для he/she/it)', tr:'из'},
+ {en:'are', ru:'есть (для you/we/they)', tr:'аа'},
+ {en:'hello', ru:'привет, здравствуйте', tr:'хэ-ЛОУ'},
+ {en:'my name is', ru:'меня зовут', tr:'май нэйм из'},
+ {en:'nice to meet you', ru:'приятно познакомиться', tr:'найс ту мит ю'},
+ {en:'a name', ru:'имя', tr:'э нэйм'},
+ {en:'a friend', ru:'друг', tr:'э фрэнд'},
+ {en:'a teacher', ru:'учитель', tr:'э ТИ-чэ'},
+ {en:'a student', ru:'студент, ученик', tr:'э СТЬЮ-дэнт'},
+ {en:'a doctor', ru:'врач', tr:'э ДОК-тэ'},
+ {en:'a manager', ru:'менеджер', tr:'э МЭ-ни-джэ'},
+ {en:'from', ru:'из (откуда)', tr:'фром'},
+ {en:'Russia', ru:'Россия', tr:'РА-шэ'},
+ {en:'happy', ru:'счастливый, довольный', tr:'ХЭ-пи'},
+ {en:'tired', ru:'уставший', tr:'ТАЙ-эд'},
+ {en:'ready', ru:'готовый', tr:'РЭ-ди'}
+],
+grammar:[
+{h:'В английском нельзя выбросить «есть»',
+ html:`<p>По-русски мы говорим «Я студент», «Она врач» — без глагола. По-английски так <b>нельзя никогда</b>. Обязательно ставится глагол-связка to be: am / is / are.</p>
+ <table>
+ <tr><td>I <b>am</b></td><td>I am a student. — Я студент.</td></tr>
+ <tr><td>he / she / it <b>is</b></td><td>She is a doctor. — Она врач.</td></tr>
+ <tr><td>you / we / they <b>are</b></td><td>They are my friends. — Они мои друзья.</td></tr>
+ </table>
+ <p class="small muted">Запомни просто: <b>I — am</b>, <b>он/она/оно — is</b>, <b>всё остальное — are</b>. Это первое, что нужно довести до автоматизма: на нём стоит половина языка.</p>`},
+{h:'Сокращения — так говорят всегда',
+ html:`<p>В живой речи никто не произносит полные формы. Учи сразу сокращённые — иначе будешь звучать как учебник.</p>
+ <table>
+ <tr><td>I am → <b>I'm</b></td><td>айм</td></tr>
+ <tr><td>you are → <b>you're</b></td><td>ёо</td></tr>
+ <tr><td>he is → <b>he's</b></td><td>хиз</td></tr>
+ <tr><td>she is → <b>she's</b></td><td>шиз</td></tr>
+ <tr><td>it is → <b>it's</b></td><td>итс</td></tr>
+ <tr><td>we are → <b>we're</b></td><td>уиэ</td></tr>
+ <tr><td>they are → <b>they're</b></td><td>зэа</td></tr>
+ </table>`},
+{h:'Знакомство — готовые фразы',
+ html:`<div class="ex"><div class="e">Hello! My name is Nikolay. I'm from Russia.</div><div class="r">Привет! Меня зовут Николай. Я из России.</div></div>
+ <div class="ex"><div class="e">I'm a manager. Nice to meet you!</div><div class="r">Я менеджер. Приятно познакомиться!</div></div>
+ <p>Обрати внимание: перед профессией обязательно стоит <b>a</b> — «I'm a manager», не «I'm manager». Профессия — это «один из», отсюда артикль.</p>`}
+],
+ex:[
+ {t:'fill', q:'I ___ a student.', o:['am','is','are'], a:0, ex:'С I всегда am.'},
+ {t:'fill', q:'She ___ a doctor.', o:['is','am','are'], a:0, ex:'he/she/it → is.'},
+ {t:'fill', q:'They ___ my friends.', o:['are','is','am'], a:0, ex:'they → are.'},
+ {t:'fill', q:'We ___ ready.', o:['are','is','am'], a:0},
+ {t:'fill', q:'It ___ a good book.', o:['is','are','am'], a:0},
+ {t:'choice', q:'Как правильно сказать «Я менеджер»?', o:["I'm a manager",'I manager','I am manager'], a:0, ex:'Нужен и глагол be, и артикль a перед профессией.'},
+ {t:'choice', q:'«he is» сокращается как…', o:["he's",'hes',"he're"], a:0},
+ {t:'listen', en:"I'm from Russia", o:['Я из России','Я в России','Он русский'], a:0},
+ {t:'listen', en:"She's a teacher", o:['Она учитель','Он учитель','Она студентка'], a:0},
+ {t:'listen', en:'Nice to meet you', o:['Приятно познакомиться','Рад тебя видеть','Хорошего дня'], a:0},
+ {t:'build', ru:'Я студент.', en:'I am a student'},
+ {t:'build', ru:'Меня зовут Анна.', en:'My name is Anna'},
+ {t:'build', ru:'Они мои друзья.', en:'They are my friends'},
+ {t:'tr', ru:'Я из России.', en:"I'm from Russia", alts:['I am from Russia']},
+ {t:'tr', ru:'Она врач.', en:"She's a doctor", alts:['She is a doctor']},
+ {t:'tr', ru:'Я устал.', en:"I'm tired", alts:['I am tired']}
+]
+},
+
+{
+id:'s1l2', stage:1, title:'Вопрос и отрицание с to be', goal:'Спрашивать и отрицать — без этого разговор невозможен',
+words:[
+ {en:'not', ru:'не', tr:'нот'},
+ {en:'what', ru:'что, какой', tr:'уот'},
+ {en:'where', ru:'где, куда', tr:'уэа'},
+ {en:'who', ru:'кто', tr:'ху'},
+ {en:'how', ru:'как', tr:'хау'},
+ {en:'how are you?', ru:'как дела?', tr:'хау аа ю'},
+ {en:'fine', ru:'нормально, хорошо', tr:'файн'},
+ {en:'and', ru:'и, а', tr:'энд'},
+ {en:'or', ru:'или', tr:'оо'},
+ {en:'but', ru:'но', tr:'бат'},
+ {en:'sorry', ru:'извини(те)', tr:'СО-ри'},
+ {en:'please', ru:'пожалуйста (просьба)', tr:'плиз'},
+ {en:'yes', ru:'да', tr:'йес'},
+ {en:'no', ru:'нет', tr:'ноу'},
+ {en:'here', ru:'здесь, сюда', tr:'хиэ'},
+ {en:'there', ru:'там, туда', tr:'зэа'},
+ {en:'at home', ru:'дома', tr:'эт хоум'},
+ {en:'at work', ru:'на работе', tr:'эт уёк'},
+ {en:'busy', ru:'занятый', tr:'БИ-зи'},
+ {en:'free', ru:'свободный; бесплатный', tr:'фри'},
+ {en:'sure', ru:'конечно', tr:'шуэ'},
+ {en:'okay', ru:'ладно, хорошо', tr:'оу-КЭЙ'}
+],
+grammar:[
+{h:'Отрицание: ставим not после am/is/are',
+ html:`<table>
+ <tr><td>I am not</td><td>= I'm not (айм нот)</td></tr>
+ <tr><td>he is not</td><td>= he isn't (хи изнт)</td></tr>
+ <tr><td>they are not</td><td>= they aren't (зэй аант)</td></tr>
+ </table>
+ <div class="ex"><div class="e">I'm not busy. — Я не занят.</div><div class="r">She isn't at home. — Её нет дома. (буквально: она не дома)</div></div>`},
+{h:'Вопрос: меняем местами два первых слова',
+ html:`<p>Это самый простой приём в языке. Берём утверждение и переставляем подлежащее и be:</p>
+ <table>
+ <tr><td>You are ready.</td><td>→ <b>Are you</b> ready? — Ты готов?</td></tr>
+ <tr><td>He is at work.</td><td>→ <b>Is he</b> at work? — Он на работе?</td></tr>
+ <tr><td>I am late.</td><td>→ <b>Am I</b> late? — Я опоздал?</td></tr>
+ </table>
+ <p><b>Короткие ответы</b> — англичане почти никогда не отвечают одним словом «yes»:</p>
+ <div class="ex"><div class="e">— Are you a student? — Yes, I am. / No, I'm not.</div><div class="r">— Is she busy? — Yes, she is. / No, she isn't.</div></div>`},
+{h:'Вопросительные слова ставятся перед вопросом',
+ html:`<table>
+ <tr><td>What</td><td>What is your name? — Как тебя зовут? (буквально: что есть твоё имя)</td></tr>
+ <tr><td>Where</td><td>Where are you? — Ты где?</td></tr>
+ <tr><td>Who</td><td>Who is he? — Кто он?</td></tr>
+ <tr><td>How</td><td>How are you? — Как дела?</td></tr>
+ </table>
+ <p class="small muted">Схема: <b>вопросительное слово + are/is + кто</b>. Порядок жёсткий, менять нельзя — по нему собеседник и понимает, что это вопрос.</p>`}
+],
+ex:[
+ {t:'fill', q:'___ you ready?', o:['Are','Is','Am'], a:0},
+ {t:'fill', q:'___ she at work?', o:['Is','Are','Am'], a:0},
+ {t:'fill', q:"He ___ busy. (он не занят)", o:["isn't",'not',"aren't"], a:0},
+ {t:'fill', q:'___ is your name?', o:['What','Who','Where'], a:0, ex:'Спрашиваем про имя → What.'},
+ {t:'fill', q:'___ are you from?', o:['Where','What','How'], a:0},
+ {t:'choice', q:'Как ответить коротко на «Are you a student?» (да)', o:['Yes, I am.','Yes, I do.','Yes, I is.'], a:0},
+ {t:'choice', q:'«Я не занят» — это…', o:["I'm not busy","I not busy","I don't busy"], a:0},
+ {t:'listen', en:'How are you?', o:['Как дела?','Кто ты?','Где ты?'], a:0},
+ {t:'listen', en:"I'm at work", o:['Я на работе','Я дома','Я свободен'], a:0},
+ {t:'listen', en:'Are you free now?', o:['Ты сейчас свободен?','Это бесплатно?','Ты занят?'], a:0},
+ {t:'build', ru:'Ты готов?', en:'Are you ready'},
+ {t:'build', ru:'Она не дома.', en:"She isn't at home"},
+ {t:'build', ru:'Как тебя зовут?', en:'What is your name'},
+ {t:'tr', ru:'Ты где?', en:'Where are you', alts:['where are you?']},
+ {t:'tr', ru:'Я не занят.', en:"I'm not busy", alts:['I am not busy']},
+ {t:'tr', ru:'Он на работе?', en:'Is he at work', alts:['is he at work?']}
+]
+},
+
+{
+id:'s1l3', stage:1, title:'Предметы вокруг: артикли и множественное число', goal:'Называть вещи — одну и много',
+words:[
+ {en:'a table', ru:'стол', tr:'э ТЭЙ-бл'},
+ {en:'a door', ru:'дверь', tr:'э доо'},
+ {en:'a window', ru:'окно', tr:'э УИН-доу'},
+ {en:'a room', ru:'комната', tr:'э рум'},
+ {en:'a key', ru:'ключ', tr:'э ки'},
+ {en:'a bag', ru:'сумка', tr:'э бэг'},
+ {en:'a laptop', ru:'ноутбук', tr:'э ЛЭП-топ'},
+ {en:'a city', ru:'город', tr:'э СИ-ти'},
+ {en:'a country', ru:'страна', tr:'э КАН-три'},
+ {en:'a job', ru:'работа (место)', tr:'э джоб'},
+ {en:'a question', ru:'вопрос', tr:'э КУЭС-чэн'},
+ {en:'an answer', ru:'ответ', tr:'эн АН-сэ'},
+ {en:'a problem', ru:'проблема', tr:'э ПРОБ-лэм'},
+ {en:'a price', ru:'цена', tr:'э прайс'},
+ {en:'a company', ru:'компания', tr:'э КАМ-пэ-ни'},
+ {en:'the', ru:'этот, тот самый (определённый артикль)', tr:'зэ'},
+ {en:'new', ru:'новый', tr:'нью'},
+ {en:'old', ru:'старый', tr:'оулд'},
+ {en:'small', ru:'маленький', tr:'смоол'},
+ {en:'expensive', ru:'дорогой', tr:'икс-ПЭН-сив'},
+ {en:'cheap', ru:'дешёвый', tr:'чип'},
+ {en:'many', ru:'много (со счётным)', tr:'МЭ-ни'},
+ {en:'some', ru:'несколько, немного', tr:'сам'},
+ {en:'very', ru:'очень', tr:'ВЭ-ри'}
+],
+grammar:[
+{h:'Множественное число: просто добавь -s',
+ html:`<table>
+ <tr><td>+ s</td><td>a key → key<b>s</b>, a table → table<b>s</b>, a job → job<b>s</b></td></tr>
+ <tr><td>+ es</td><td>после s, ss, sh, ch, x: a box → box<b>es</b>, a watch → watch<b>es</b></td></tr>
+ <tr><td>y → ies</td><td>a city → cit<b>ies</b>, a company → compan<b>ies</b>, a country → countr<b>ies</b></td></tr>
+ </table>
+ <p><b>Важно:</b> во множественном числе артикль <b>a</b> исчезает — он же значит «один».</p>
+ <div class="ex"><div class="e">a key → keys &nbsp;·&nbsp; It is a new key. → They are new keys.</div><div class="r">Не «a keys» — это ошибка уровня «один ключи».</div></div>
+ <p class="small muted">Несколько слов ломают правило и их учат наизусть: man → <b>men</b> (мужчины), woman → <b>women</b> (уимин), child → <b>children</b> (дети), person → <b>people</b> (люди).</p>`},
+{h:'a или the — разница в одном вопросе',
+ html:`<p>Спроси себя: <b>собеседник понимает, о каком именно предмете речь?</b></p>
+ <table>
+ <tr><td>a / an</td><td>нет, какой-то один из многих: I need <b>a</b> key. — Мне нужен ключ (любой).</td></tr>
+ <tr><td>the</td><td>да, тот самый: Where is <b>the</b> key? — Где ключ? (наш, конкретный)</td></tr>
+ </table>
+ <div class="ex"><div class="e">I have a question. The question is simple.</div><div class="r">У меня есть вопрос (какой-то). Вопрос (тот самый) простой. — Классическая схема: сначала a, потом the.</div></div>
+ <p class="small muted">Артикли — то, где русскоговорящие ошибаются годами, и это нормально: вас всё равно поймут. Не тормози из-за них разговор.</p>`},
+{h:'Прилагательное всегда перед существительным',
+ html:`<p>В английском порядок жёсткий: <b>a + прилагательное + существительное</b>. И прилагательное никогда не меняется — ни по числу, ни по роду.</p>
+ <div class="ex"><div class="e">a new laptop — новый ноутбук &nbsp;·&nbsp; new laptops — новые ноутбуки</div><div class="r">Не «news laptops». Прилагательное во множественном числе не получает -s. Никогда.</div></div>
+ <p><b>very</b> усиливает: a very expensive laptop — очень дорогой ноутбук.</p>`}
+],
+ex:[
+ {t:'choice', q:'Множественное число от «city»', o:['cities','citys','cityes'], a:0, ex:'y после согласной → ies.'},
+ {t:'choice', q:'Множественное число от «box»', o:['boxes','boxs','boxies'], a:0, ex:'После x добавляется es.'},
+ {t:'choice', q:'Множественное число от «child»', o:['children','childs','childes'], a:0, ex:'Исключение, учим наизусть.'},
+ {t:'choice', q:'Где ошибка?', o:['a new keys','a new key','new keys'], a:0, ex:'a + множественное число несовместимы.'},
+ {t:'fill', q:'I need ___ key. (какой-нибудь)', o:['a','the','some'], a:0},
+ {t:'fill', q:'Where is ___ key? (наш, тот самый)', o:['the','a','an'], a:0},
+ {t:'fill', q:'This laptop is ___ expensive.', o:['very','many','some'], a:0},
+ {t:'listen', en:'The door is open', o:['Дверь открыта','Окно закрыто','Комната большая'], a:0},
+ {t:'listen', en:'These laptops are very expensive', o:['Эти ноутбуки очень дорогие','Этот ноутбук дешёвый','Ноутбук новый'], a:0},
+ {t:'listen', en:'I have a question', o:['У меня есть вопрос','У меня есть ответ','Это проблема'], a:0},
+ {t:'build', ru:'Это новый ноутбук.', en:'It is a new laptop'},
+ {t:'build', ru:'Города большие.', en:'The cities are big'},
+ {t:'tr', ru:'Это очень дорого.', en:'It is very expensive', alts:["it's very expensive",'this is very expensive']},
+ {t:'tr', ru:'У меня есть вопрос.', en:'I have a question', alts:["i've got a question",'i have got a question']},
+ {t:'tr', ru:'Комната маленькая.', en:'The room is small', alts:['the room is small.']}
+]
+},
+
+{
+id:'s1l4', stage:1, title:'This / that и цвета', goal:'Показывать на вещи и описывать их',
+words:[
+ {en:'this', ru:'этот, эта (рядом)', tr:'зис'},
+ {en:'that', ru:'тот, та (дальше)', tr:'зэт'},
+ {en:'these', ru:'эти (рядом)', tr:'зииз'},
+ {en:'those', ru:'те (дальше)', tr:'зоуз'},
+ {en:'white', ru:'белый', tr:'уайт'},
+ {en:'blue', ru:'синий, голубой', tr:'блу'},
+ {en:'green', ru:'зелёный', tr:'грин'},
+ {en:'yellow', ru:'жёлтый', tr:'ЙЕ-лоу'},
+ {en:'grey', ru:'серый', tr:'грэй'},
+ {en:'brown', ru:'коричневый', tr:'браун'},
+ {en:'a colour', ru:'цвет', tr:'э КА-лэ'},
+ {en:'a shirt', ru:'рубашка', tr:'э шёт'},
+ {en:'a T-shirt', ru:'футболка', tr:'э ТИ-шёт'},
+ {en:'a dress', ru:'платье', tr:'э дрэс'},
+ {en:'shoes', ru:'обувь, туфли', tr:'шуз'},
+ {en:'a size', ru:'размер', tr:'э сайз'},
+ {en:'a photo', ru:'фото', tr:'э ФОУ-тоу'},
+ {en:'a box', ru:'коробка', tr:'э бокс'},
+ {en:'nice', ru:'приятный, симпатичный', tr:'найс'},
+ {en:'beautiful', ru:'красивый', tr:'БЬЮ-ти-фул'},
+ {en:'bad', ru:'плохой', tr:'бэд'},
+ {en:'right', ru:'правильный; правый', tr:'райт'},
+ {en:'wrong', ru:'неправильный', tr:'ронг'},
+ {en:'the same', ru:'тот же, одинаковый', tr:'зэ сэйм'}
+],
+grammar:[
+{h:'Четыре слова-указателя',
+ html:`<table>
+ <tr><td></td><td><b>рядом</b></td><td><b>дальше</b></td></tr>
+ <tr><td>один</td><td>this (зис)</td><td>that (зэт)</td></tr>
+ <tr><td>много</td><td>these (зииз)</td><td>those (зоуз)</td></tr>
+ </table>
+ <div class="ex"><div class="e">This shirt is blue. — Эта рубашка синяя.</div><div class="r">Those shoes are expensive. — Те туфли дорогие.</div></div>
+ <p class="small muted">Разница this/these на слух минимальная: «зис» — короткое, «зииз» — тянется и звонче на конце. Слушай 🔊 несколько раз, это частая путаница.</p>`},
+{h:'Два способа сказать «синяя рубашка»',
+ html:`<table>
+ <tr><td>перед словом</td><td>a <b>blue</b> shirt — синяя рубашка (называем предмет)</td></tr>
+ <tr><td>после be</td><td>The shirt <b>is blue</b>. — Рубашка синяя. (сообщаем факт)</td></tr>
+ </table>
+ <p>Оба варианта нужны постоянно. Первый — когда просто называешь вещь, второй — когда что-то о ней утверждаешь.</p>
+ <div class="ex"><div class="e">I need a white T-shirt, size L.</div><div class="r">Мне нужна белая футболка, размер L.</div></div>`},
+{h:'Спросить о цвете и размере',
+ html:`<div class="ex"><div class="e">What colour is it? — It's grey.</div><div class="r">Какого это цвета? — Серого.</div></div>
+ <div class="ex"><div class="e">What size are these shoes? — They are size 42.</div><div class="r">Какой размер у этих туфель? — 42-й.</div></div>
+ <p class="small muted">Британское <b>colour</b> и американское <b>color</b> — одно слово, разное написание. Оба правильные.</p>`}
+],
+ex:[
+ {t:'fill', q:'___ shoes are new. (те, вдалеке)', o:['Those','These','This'], a:0},
+ {t:'fill', q:'___ T-shirt is white. (эта, в руках)', o:['This','These','Those'], a:0},
+ {t:'fill', q:'___ are my keys. (эти, рядом)', o:['These','This','That'], a:0},
+ {t:'choice', q:'Как сказать «красивое платье»?', o:['a beautiful dress','a dress beautiful','beautiful a dress'], a:0, ex:'Прилагательное строго перед существительным.'},
+ {t:'choice', q:'«What colour is it?» означает…', o:['Какого это цвета?','Сколько это стоит?','Что это такое?'], a:0},
+ {t:'choice', q:'Что значит «the same»?', o:['тот же самый','другой','следующий'], a:0},
+ {t:'listen', en:'This shirt is blue', o:['Эта рубашка синяя','Те туфли зелёные','Это платье белое'], a:0},
+ {t:'listen', en:'What size are these shoes?', o:['Какой размер у этих туфель?','Сколько стоят эти туфли?','Где мои туфли?'], a:0},
+ {t:'listen', en:'Those photos are beautiful', o:['Те фото красивые','Это фото плохое','Эта коробка серая'], a:0},
+ {t:'build', ru:'Эти туфли очень дорогие.', en:'These shoes are very expensive'},
+ {t:'build', ru:'Мне нужна белая футболка.', en:'I need a white T-shirt'},
+ {t:'tr', ru:'Это неправильно.', en:'It is wrong', alts:["it's wrong",'this is wrong']},
+ {t:'tr', ru:'Какого это цвета?', en:'What colour is it', alts:['what color is it','what colour is it?','what color is it?']},
+ {t:'tr', ru:'Тот же размер.', en:'The same size', alts:['same size']}
+]
+},
+
+{
+id:'s1l5', stage:1, title:'У меня есть: have / have got', goal:'Говорить о том, что у тебя есть — и о семье',
+words:[
+ {en:'have', ru:'иметь (у меня есть)', tr:'хэв'},
+ {en:'has', ru:'имеет (у него/неё есть)', tr:'хэз'},
+ {en:'a family', ru:'семья', tr:'э ФЭ-ми-ли'},
+ {en:'a mother', ru:'мама', tr:'э МА-зэ'},
+ {en:'a father', ru:'папа', tr:'э ФА-зэ'},
+ {en:'a wife', ru:'жена', tr:'э уайф'},
+ {en:'a husband', ru:'муж', tr:'э ХАЗ-бэнд'},
+ {en:'a son', ru:'сын', tr:'э сан'},
+ {en:'a daughter', ru:'дочь', tr:'э ДОО-тэ'},
+ {en:'a brother', ru:'брат', tr:'э БРА-зэ'},
+ {en:'a sister', ru:'сестра', tr:'э СИС-тэ'},
+ {en:'parents', ru:'родители', tr:'ПЭА-рэнтс'},
+ {en:'a car', ru:'машина', tr:'э каа'},
+ {en:'a flat', ru:'квартира', tr:'э флэт'},
+ {en:'time', ru:'время', tr:'тайм'},
+ {en:'my', ru:'мой', tr:'май'},
+ {en:'your', ru:'твой, ваш', tr:'ёо'},
+ {en:'his', ru:'его', tr:'хиз'},
+ {en:'her', ru:'её', tr:'хё'},
+ {en:'our', ru:'наш', tr:'АУ-э'},
+ {en:'their', ru:'их', tr:'зэа'},
+ {en:'also', ru:'тоже, также', tr:'ООЛ-соу'},
+ {en:'together', ru:'вместе', tr:'ту-ГЭ-зэ'}
+],
+grammar:[
+{h:'В английском нет «у меня есть» — есть «я имею»',
+ html:`<p>Русская конструкция «у меня есть машина» переводится буквально как «я имею машину»: <b>I have a car</b>.</p>
+ <table>
+ <tr><td>I / you / we / they</td><td><b>have</b>: I have a car. They have two children.</td></tr>
+ <tr><td>he / she / it</td><td><b>has</b>: She has a son. He has a good job.</td></tr>
+ </table>
+ <p class="small muted">Единственное изменение — <b>has</b> для он/она/оно. Это же правило потом повторится со всеми глаголами, так что привыкай к нему сейчас.</p>`},
+{h:'Отрицание и вопрос — через do / does',
+ html:`<table>
+ <tr><td>отрицание</td><td>I <b>don't have</b> a car. — У меня нет машины.<br>She <b>doesn't have</b> time. — У неё нет времени.</td></tr>
+ <tr><td>вопрос</td><td><b>Do you have</b> a car? — У тебя есть машина?<br><b>Does he have</b> children? — У него есть дети?</td></tr>
+ </table>
+ <p><b>Важная деталь:</b> после does глагол теряет -s. Не «Does she has», а <b>Does she have</b>. Одно -s на предложение.</p>
+ <div class="ex"><div class="e">— Do you have a minute? — Yes, I do. / No, I don't.</div><div class="r">— Есть минутка? — Да. / Нет.</div></div>`},
+{h:'Притяжательные — «чей»',
+ html:`<table>
+ <tr><td>I → my</td><td>my car — моя машина</td></tr>
+ <tr><td>you → your</td><td>your name — твоё имя</td></tr>
+ <tr><td>he → his</td><td>his job — его работа</td></tr>
+ <tr><td>she → her</td><td>her family — её семья</td></tr>
+ <tr><td>we → our</td><td>our flat — наша квартира</td></tr>
+ <tr><td>they → their</td><td>their parents — их родители</td></tr>
+ </table>
+ <p>Ещё один способ — <b>'s</b> после имени: <b>Anna's</b> car — машина Анны, <b>my brother's</b> flat — квартира моего брата.</p>`}
+],
+ex:[
+ {t:'fill', q:'She ___ a son.', o:['has','have','haves'], a:0, ex:'he/she/it → has.'},
+ {t:'fill', q:'We ___ two children.', o:['have','has','having'], a:0},
+ {t:'fill', q:"He ___ have a car. (у него нет)", o:["doesn't",'not',"don't"], a:0},
+ {t:'fill', q:'___ you have time?', o:['Do','Does','Are'], a:0},
+ {t:'choice', q:'Где ошибка?', o:['Does she has a car?','Does she have a car?','She has a car.'], a:0, ex:'После does глагол без -s: Does she have.'},
+ {t:'choice', q:'«их родители» — это…', o:['their parents','they parents','there parents'], a:0},
+ {t:'choice', q:'«машина Анны» — это…', o:["Anna's car",'car of Anna','Anna car'], a:0},
+ {t:'listen', en:'I have a big family', o:['У меня большая семья','У меня нет семьи','Моя семья далеко'], a:0},
+ {t:'listen', en:"She doesn't have time", o:['У неё нет времени','У неё есть время','Она не дома'], a:0},
+ {t:'listen', en:'Do you have children?', o:['У тебя есть дети?','Ты ребёнок?','Где твои дети?'], a:0},
+ {t:'build', ru:'У него хорошая работа.', en:'He has a good job'},
+ {t:'build', ru:'У нас нет машины.', en:"We don't have a car"},
+ {t:'tr', ru:'У меня есть сестра.', en:'I have a sister', alts:["i've got a sister",'i have got a sister']},
+ {t:'tr', ru:'У тебя есть минутка?', en:'Do you have a minute', alts:['do you have a minute?','have you got a minute'] },
+ {t:'tr', ru:'Это моя жена.', en:'This is my wife', alts:['it is my wife',"it's my wife"]}
+]
+},
+
+{
+id:'s1l6', stage:1, title:'Числа, цены и время', goal:'Называть суммы, возраст и время — без этого не купишь и не договоришься',
+words:[
+ {en:'one', ru:'один', tr:'уан'},
+ {en:'two', ru:'два', tr:'ту'},
+ {en:'three', ru:'три', tr:'сри'},
+ {en:'four', ru:'четыре', tr:'фоо'},
+ {en:'five', ru:'пять', tr:'файв'},
+ {en:'six', ru:'шесть', tr:'сикс'},
+ {en:'seven', ru:'семь', tr:'СЭ-вн'},
+ {en:'eight', ru:'восемь', tr:'эйт'},
+ {en:'nine', ru:'девять', tr:'найн'},
+ {en:'ten', ru:'десять', tr:'тэн'},
+ {en:'eleven', ru:'одиннадцать', tr:'и-ЛЭ-вн'},
+ {en:'twelve', ru:'двенадцать', tr:'туэлв'},
+ {en:'thirteen', ru:'тринадцать', tr:'сё-ТИН'},
+ {en:'twenty', ru:'двадцать', tr:'ТУЭН-ти'},
+ {en:'thirty', ru:'тридцать', tr:'СЁ-ти'},
+ {en:'fifty', ru:'пятьдесят', tr:'ФИФ-ти'},
+ {en:'a hundred', ru:'сто', tr:'э ХАН-дрэд'},
+ {en:'a thousand', ru:'тысяча', tr:'э САУ-зэнд'},
+ {en:'How much?', ru:'Сколько (стоит)?', tr:'хау мач'},
+ {en:'How many?', ru:'Сколько (штук)?', tr:'хау МЭ-ни'},
+ {en:'How old are you?', ru:'Сколько тебе лет?', tr:'хау оулд аа ю'},
+ {en:'years old', ru:'лет (о возрасте)', tr:'йиэз оулд'},
+ {en:"o'clock", ru:'часов (ровно)', tr:'э-КЛОК'},
+ {en:'half past', ru:'половина (30 минут)', tr:'хаф паст'},
+ {en:'a minute', ru:'минута', tr:'э МИ-нит'},
+ {en:'an hour', ru:'час', tr:'эн АУ-э'}
+],
+grammar:[
+{h:'Числа: teen против ty',
+ html:`<p>Разница между 13 и 30 — только в окончании и ударении, и это ежедневный источник ошибок при заказах и ценах.</p>
+ <table>
+ <tr><td>13–19 = teen</td><td>thir<b>TEEN</b> (13), four<b>TEEN</b> (14), fif<b>TEEN</b> (15) — ударение в конце</td></tr>
+ <tr><td>20–90 = ty</td><td><b>THIR</b>ty (30), <b>FOR</b>ty (40), <b>FIF</b>ty (50) — ударение в начале</td></tr>
+ </table>
+ <p>Составные числа — через дефис: twenty-one (21), thirty-five (35), ninety-nine (99).</p>
+ <p class="small muted">Сотни и тысячи: 250 = two hundred <b>and</b> fifty, 1500 = one thousand five hundred. И hundred/thousand не получают -s: не «two hundreds».</p>`},
+{h:'How much и How many — разные «сколько»',
+ html:`<table>
+ <tr><td>How much</td><td>про цену и неисчисляемое: How much is it? — Сколько это стоит?</td></tr>
+ <tr><td>How many</td><td>про количество штук: How many boxes? — Сколько коробок?</td></tr>
+ </table>
+ <div class="ex"><div class="e">— How much is this shirt? — It's twenty dollars.</div><div class="r">— Сколько стоит эта рубашка? — Двадцать долларов.</div></div>`},
+{h:'Возраст: не «я имею 30 лет»',
+ html:`<p>По-английски возраст — это <b>be</b>, а не have: I <b>am</b> thirty (years old).</p>
+ <div class="ex"><div class="e">— How old are you? — I'm thirty-five.</div><div class="r">— Сколько тебе лет? — Тридцать пять. Слово «years old» обычно опускают.</div></div>`},
+{h:'Время на часах — простой способ',
+ html:`<p>Самый лёгкий вариант, который поймут везде: просто назови часы и минуты подряд.</p>
+ <table>
+ <tr><td>7:00</td><td>seven o'clock</td></tr>
+ <tr><td>7:15</td><td>seven fifteen</td></tr>
+ <tr><td>7:30</td><td>seven thirty / half past seven</td></tr>
+ <tr><td>19:40</td><td>seven forty (в разговоре 24-часовой формат почти не используют)</td></tr>
+ </table>
+ <div class="ex"><div class="e">— What time is it? — It's half past eight.</div><div class="r">— Который час? — Половина девятого. Внимание: half past eight = 8:30, а не 9:30. Англичане считают от прошедшего часа.</div></div>`}
+],
+ex:[
+ {t:'choice', q:'Как сказать 30?', o:['thirty','thirteen','threety'], a:0, ex:'Ударение на первый слог: THIRty.'},
+ {t:'choice', q:'Как сказать 15?', o:['fifteen','fifty','fiveteen'], a:0},
+ {t:'choice', q:'Как сказать 45?', o:['forty-five','four-five','fourty five'], a:0, ex:'Через дефис, и forty пишется без u.'},
+ {t:'fill', q:'___ is this bag? (сколько стоит)', o:['How much','How many','How old'], a:0},
+ {t:'fill', q:'___ boxes do you have?', o:['How many','How much','How long'], a:0},
+ {t:'fill', q:"I ___ thirty years old.", o:['am','have','has'], a:0, ex:'Возраст — через be, не have.'},
+ {t:'choice', q:'Сколько времени, если сказали «half past eight»?', o:['8:30','9:30','7:30'], a:0, ex:'Половина ПОСЛЕ восьми.'},
+ {t:'listen', en:'How much is it?', o:['Сколько это стоит?','Сколько их?','Который час?'], a:0},
+ {t:'listen', en:"It's twenty dollars", o:['Это двадцать долларов','Это двенадцать долларов','Это два доллара'], a:0},
+ {t:'listen', en:'I have thirteen boxes', o:['У меня тринадцать коробок','У меня тридцать коробок','У меня три коробки'], a:0},
+ {t:'build', ru:'Сколько тебе лет?', en:'How old are you'},
+ {t:'build', ru:'Это стоит пятьдесят долларов.', en:'It is fifty dollars'},
+ {t:'tr', ru:'Который час?', en:'What time is it', alts:['what time is it?']},
+ {t:'tr', ru:'Мне тридцать пять.', en:"I'm thirty-five", alts:['i am thirty-five','i am thirty five',"i'm thirty five"]},
+ {t:'tr', ru:'Сколько это стоит?', en:'How much is it', alts:['how much is it?','how much does it cost']}
+]
+},
+
+{
+id:'s1l7', stage:1, title:'Present Simple: что ты делаешь обычно', goal:'Рассказывать о том, что происходит регулярно — основное время английского',
+words:[
+ {en:'to work', ru:'работать', tr:'ту уёк'},
+ {en:'to live', ru:'жить', tr:'ту лив'},
+ {en:'to like', ru:'нравиться, любить', tr:'ту лайк'},
+ {en:'to want', ru:'хотеть', tr:'ту уонт'},
+ {en:'to need', ru:'нуждаться', tr:'ту нид'},
+ {en:'to know', ru:'знать', tr:'ту ноу'},
+ {en:'to think', ru:'думать, считать', tr:'ту синк'},
+ {en:'to speak', ru:'говорить (на языке)', tr:'ту спик'},
+ {en:'to go', ru:'идти, ехать', tr:'ту гоу'},
+ {en:'to make', ru:'делать, создавать', tr:'ту мэйк'},
+ {en:'to buy', ru:'покупать', tr:'ту бай'},
+ {en:'to sell', ru:'продавать', tr:'ту сэл'},
+ {en:'to start', ru:'начинать', tr:'ту стаат'},
+ {en:'to finish', ru:'заканчивать', tr:'ту ФИ-ниш'},
+ {en:'to help', ru:'помогать', tr:'ту хэлп'},
+ {en:'every day', ru:'каждый день', tr:'ЭВ-ри дэй'},
+ {en:'always', ru:'всегда', tr:'ООЛ-уэйз'},
+ {en:'usually', ru:'обычно', tr:'Ю-жуэ-ли'},
+ {en:'often', ru:'часто', tr:'ОФ-н'},
+ {en:'sometimes', ru:'иногда', tr:'САМ-таймз'},
+ {en:'never', ru:'никогда', tr:'НЭ-вэ'},
+ {en:'English', ru:'английский', tr:'ИНГ-лиш'},
+ {en:'a week', ru:'неделя', tr:'э уик'},
+ {en:'a month', ru:'месяц', tr:'э манс'}
+],
+grammar:[
+{h:'Present Simple — то, что происходит вообще, а не прямо сейчас',
+ html:`<p>Это время для привычек, фактов и регулярных действий: «я работаю», «она живёт в Москве», «мы продаём одежду».</p>
+ <p>Глагол берётся в словарной форме, <b>без изменений</b> — кроме одного случая.</p>
+ <table>
+ <tr><td>I work</td><td>you work / we work / they work</td></tr>
+ <tr><td>he work<b>s</b></td><td>she work<b>s</b> / it work<b>s</b></td></tr>
+ </table>
+ <div class="ex"><div class="e">I work in a big company. — Я работаю в большой компании.</div><div class="r">She works from home. — Она работает из дома.</div></div>`},
+{h:'То самое -s: правило одной буквы',
+ html:`<p>Единственная сложность Present Simple: <b>для he / she / it к глаголу добавляется -s</b>. И это самая частая ошибка русскоговорящих — потому что в русском такого нет.</p>
+ <table>
+ <tr><td>+ s</td><td>live → live<b>s</b>, know → know<b>s</b>, want → want<b>s</b></td></tr>
+ <tr><td>+ es</td><td>после o, s, sh, ch, x: go → go<b>es</b>, finish → finish<b>es</b></td></tr>
+ <tr><td>y → ies</td><td>study → stud<b>ies</b>, try → tr<b>ies</b></td></tr>
+ <tr><td>исключение</td><td>have → <b>has</b></td></tr>
+ </table>
+ <p class="small muted">Приём для самоконтроля: каждый раз, произнося «он/она», мысленно подставляй «-s». Через две недели это станет автоматом.</p>`},
+{h:'Наречия частоты стоят перед глаголом',
+ html:`<table>
+ <tr><td>always</td><td>100% — I always start at 9.</td></tr>
+ <tr><td>usually</td><td>~80% — She usually works from home.</td></tr>
+ <tr><td>often</td><td>~60% — We often speak English.</td></tr>
+ <tr><td>sometimes</td><td>~30% — He sometimes helps me.</td></tr>
+ <tr><td>never</td><td>0% — I never buy expensive things.</td></tr>
+ </table>
+ <p><b>Место в предложении:</b> перед смысловым глаголом, но <b>после</b> be.</p>
+ <div class="ex"><div class="e">I <b>always</b> work on Monday. &nbsp;·&nbsp; He is <b>always</b> busy.</div><div class="r">С обычным глаголом — перед ним. С am/is/are — после него.</div></div>
+ <p class="small muted">И запомни: <b>never</b> уже само по себе отрицание. «I never don't work» — грубая ошибка. Двойного отрицания в английском нет.</p>`}
+],
+ex:[
+ {t:'fill', q:'She ___ in Moscow.', o:['lives','live','living'], a:0, ex:'she → добавляем -s.'},
+ {t:'fill', q:'They ___ English every day.', o:['speak','speaks','speakes'], a:0},
+ {t:'fill', q:'He ___ to work at 8.', o:['goes','go','gos'], a:0, ex:'go → goes (после o добавляется es).'},
+ {t:'fill', q:'I ___ this laptop.', o:['want','wants','wanting'], a:0},
+ {t:'fill', q:'We ___ speak English at work.', o:['often','oftens','the often'], a:0},
+ {t:'choice', q:'Где ошибка?', o:['She work here.','She works here.','I work here.'], a:0, ex:'She → works.'},
+ {t:'choice', q:'Куда поставить «usually»: I ___ start ___ at 9?', o:['перед start','после start','в конец'], a:0, ex:'Наречия частоты — перед смысловым глаголом.'},
+ {t:'listen', en:'I work in a big company', o:['Я работаю в большой компании','Я ищу работу','Компания большая'], a:0},
+ {t:'listen', en:'She usually works from home', o:['Она обычно работает из дома','Она сейчас дома','Она никогда не работает дома'], a:0},
+ {t:'listen', en:'We sell clothes online', o:['Мы продаём одежду онлайн','Мы покупаем одежду','Магазин закрыт'], a:0},
+ {t:'build', ru:'Он живёт в Москве.', en:'He lives in Moscow'},
+ {t:'build', ru:'Я всегда начинаю в девять.', en:'I always start at nine'},
+ {t:'tr', ru:'Я говорю по-английски.', en:'I speak English', alts:['i speak english.']},
+ {t:'tr', ru:'Она работает из дома.', en:'She works from home', alts:['she works at home']},
+ {t:'tr', ru:'Мы иногда покупаем новые вещи.', en:'We sometimes buy new things', alts:['sometimes we buy new things']}
+]
+},
+
+{
+id:'s1l8', stage:1, title:'Do и does: вопросы и отрицания', goal:'Спрашивать о чём угодно и отрицать — вторая половина Present Simple',
+words:[
+ {en:'do', ru:'делать; вспомогательный глагол', tr:'ду'},
+ {en:'does', ru:'вспомогательный для he/she/it', tr:'даз'},
+ {en:"don't", ru:'не (для I/you/we/they)', tr:'доунт'},
+ {en:"doesn't", ru:'не (для he/she/it)', tr:'ДА-знт'},
+ {en:'why', ru:'почему', tr:'уай'},
+ {en:'when', ru:'когда', tr:'уэн'},
+ {en:'because', ru:'потому что', tr:'би-КОЗ'},
+ {en:'to understand', ru:'понимать', tr:'ту ан-дэ-СТЭНД'},
+ {en:'to remember', ru:'помнить', tr:'ту ри-МЭМ-бэ'},
+ {en:'to mean', ru:'значить, иметь в виду', tr:'ту мин'},
+ {en:'to say', ru:'сказать', tr:'ту сэй'},
+ {en:'to ask', ru:'спрашивать, просить', tr:'ту аск'},
+ {en:'to answer', ru:'отвечать', tr:'ту АН-сэ'},
+ {en:'to call', ru:'звонить; называть', tr:'ту коол'},
+ {en:'to write', ru:'писать', tr:'ту райт'},
+ {en:'to read', ru:'читать', tr:'ту рид'},
+ {en:'again', ru:'снова, ещё раз', tr:'э-ГЭН'},
+ {en:'slowly', ru:'медленно', tr:'СЛОУ-ли'},
+ {en:'a language', ru:'язык', tr:'э ЛЭН-гуидж'},
+ {en:'a word', ru:'слово', tr:'э уёд'},
+ {en:'a mistake', ru:'ошибка', tr:'э мис-ТЭЙК'},
+ {en:'of course', ru:'конечно', tr:'ов коос'}
+],
+grammar:[
+{h:'Do — это «пустой» глагол-помощник для вопросов',
+ html:`<p>С <b>be</b> вопрос делался перестановкой (Are you ready?). Со всеми остальными глаголами так нельзя — нужен помощник <b>do</b> или <b>does</b>, который встаёт в начало.</p>
+ <table>
+ <tr><td>I / you / we / they</td><td><b>Do</b> you work here? — Ты здесь работаешь?</td></tr>
+ <tr><td>he / she / it</td><td><b>Does</b> she work here? — Она здесь работает?</td></tr>
+ </table>
+ <p><b>Золотое правило:</b> -s появляется только один раз в предложении. Если его забрал does, смысловой глагол остаётся чистым.</p>
+ <div class="ex"><div class="e">✓ Does he speak English? &nbsp;&nbsp; ✗ Does he speaks English?</div><div class="r">✓ He speaks English. — здесь -s нужен, помощника нет.</div></div>`},
+{h:'Отрицание: don\'t / doesn\'t',
+ html:`<table>
+ <tr><td>I don't know</td><td>Я не знаю. — самая нужная фраза первого месяца</td></tr>
+ <tr><td>He doesn't work</td><td>Он не работает</td></tr>
+ <tr><td>They don't understand</td><td>Они не понимают</td></tr>
+ </table>
+ <p>И снова: после doesn't глагол без -s. <b>She doesn't work</b>, не «doesn't works».</p>`},
+{h:'Вопросительное слово ставится перед do',
+ html:`<p>Схема жёсткая: <b>вопросительное слово + do/does + кто + глагол</b>.</p>
+ <table>
+ <tr><td>Where</td><td>Where do you work? — Где ты работаешь?</td></tr>
+ <tr><td>What</td><td>What does it mean? — Что это значит?</td></tr>
+ <tr><td>When</td><td>When do you start? — Когда ты начинаешь?</td></tr>
+ <tr><td>Why</td><td>Why do you ask? — Почему ты спрашиваешь?</td></tr>
+ </table>`},
+{h:'Фразы-спасатели для реального разговора',
+ html:`<p>Выучи их наизусть прямо сейчас — они снимут страх говорить, потому что дают выход из любой тупиковой ситуации.</p>
+ <div class="ex"><div class="e">Sorry, I don't understand.</div><div class="r">Извините, я не понимаю.</div></div>
+ <div class="ex"><div class="e">Can you say that again, please?</div><div class="r">Повторите, пожалуйста.</div></div>
+ <div class="ex"><div class="e">Can you speak slowly, please?</div><div class="r">Говорите помедленнее, пожалуйста.</div></div>
+ <div class="ex"><div class="e">What does "deadline" mean?</div><div class="r">Что значит слово «deadline»?</div></div>
+ <div class="ex"><div class="e">How do you say "скидка" in English?</div><div class="r">Как по-английски «скидка»?</div></div>`}
+],
+ex:[
+ {t:'fill', q:'___ you speak English?', o:['Do','Does','Are'], a:0},
+ {t:'fill', q:'___ she work here?', o:['Does','Do','Is'], a:0},
+ {t:'fill', q:"He ___ understand.", o:["doesn't",'not',"don't"], a:0},
+ {t:'fill', q:'What ___ it mean?', o:['does','do','is'], a:0},
+ {t:'fill', q:'Where ___ they live?', o:['do','does','are'], a:0},
+ {t:'choice', q:'Где ошибка?', o:['Does he speaks English?','Does he speak English?','He speaks English.'], a:0, ex:'После does глагол без -s.'},
+ {t:'choice', q:'Как сказать «Я не знаю»?', o:["I don't know","I not know","I doesn't know"], a:0},
+ {t:'choice', q:'Как попросить повторить?', o:['Can you say that again, please?','Say again me.','Repeat you please.'], a:0},
+ {t:'listen', en:"Sorry, I don't understand", o:['Извините, я не понимаю','Извините, я не знаю','Простите, я опоздал'], a:0},
+ {t:'listen', en:'Where do you work?', o:['Где ты работаешь?','Кем ты работаешь?','Ты работаешь?'], a:0},
+ {t:'listen', en:'Can you speak slowly, please?', o:['Говорите помедленнее, пожалуйста','Скажите это ещё раз','Вы говорите по-английски?'], a:0},
+ {t:'build', ru:'Ты говоришь по-английски?', en:'Do you speak English'},
+ {t:'build', ru:'Она не понимает.', en:"She doesn't understand"},
+ {t:'build', ru:'Что это значит?', en:'What does it mean'},
+ {t:'tr', ru:'Я не знаю.', en:"I don't know", alts:['i do not know']},
+ {t:'tr', ru:'Где ты живёшь?', en:'Where do you live', alts:['where do you live?']},
+ {t:'tr', ru:'Почему ты спрашиваешь?', en:'Why do you ask', alts:['why are you asking','why do you ask?']}
+]
+},
+
+{
+id:'s1l9', stage:1, title:'Где что находится: предлоги и there is', goal:'Описывать место — где ты, где вещи, что где есть',
+words:[
+ {en:'in', ru:'в (внутри)', tr:'ин'},
+ {en:'on', ru:'на (поверхности)', tr:'он'},
+ {en:'at', ru:'в, у (в точке)', tr:'эт'},
+ {en:'to', ru:'к, в (направление)', tr:'ту'},
+ {en:'under', ru:'под', tr:'АН-дэ'},
+ {en:'near', ru:'рядом с', tr:'ниэ'},
+ {en:'next to', ru:'рядом, по соседству', tr:'нэкст ту'},
+ {en:'behind', ru:'позади, за', tr:'би-ХАЙНД'},
+ {en:'between', ru:'между', tr:'би-ТУИН'},
+ {en:'there is', ru:'есть, находится (один)', tr:'зэа из'},
+ {en:'there are', ru:'есть, находятся (много)', tr:'зэа аа'},
+ {en:'an office', ru:'офис', tr:'эн О-фис'},
+ {en:'a street', ru:'улица', tr:'э стрит'},
+ {en:'a shop', ru:'магазин', tr:'э шоп'},
+ {en:'a hotel', ru:'отель', tr:'э хоу-ТЭЛ'},
+ {en:'an airport', ru:'аэропорт', tr:'эн ЭА-поот'},
+ {en:'a station', ru:'станция, вокзал', tr:'э СТЭЙ-шн'},
+ {en:'a restaurant', ru:'ресторан', tr:'э РЭС-трэнт'},
+ {en:'a warehouse', ru:'склад', tr:'э УЭА-хаус'},
+ {en:'left', ru:'левый; налево', tr:'лэфт'},
+ {en:'right', ru:'правый; направо', tr:'райт'},
+ {en:'straight', ru:'прямо', tr:'стрэйт'},
+ {en:'far', ru:'далеко', tr:'фаа'},
+ {en:'close', ru:'близко', tr:'клоус'}
+],
+grammar:[
+{h:'Три главных предлога: in, on, at',
+ html:`<table>
+ <tr><td>in</td><td><b>внутри</b> чего-то: in the box, in the room, in Moscow, in Russia</td></tr>
+ <tr><td>on</td><td><b>на поверхности</b>: on the table, on the wall, on the street</td></tr>
+ <tr><td>at</td><td><b>в точке</b>, у места: at home, at work, at the station, at the airport</td></tr>
+ </table>
+ <p>Для времени они же, но по другой логике:</p>
+ <table>
+ <tr><td>at + время</td><td>at 9 o'clock, at night</td></tr>
+ <tr><td>on + день</td><td>on Monday, on Friday</td></tr>
+ <tr><td>in + месяц, год</td><td>in May, in 2026, in the morning</td></tr>
+ </table>
+ <p class="small muted">Формула для времени: <b>at</b> — точка на часах, <b>on</b> — день, <b>in</b> — большой отрезок. От мелкого к крупному.</p>`},
+{h:'There is / there are — «есть, имеется»',
+ html:`<p>Когда сообщаешь о наличии чего-то в каком-то месте, англичане говорят «там есть», даже если «там» — здесь.</p>
+ <table>
+ <tr><td>один предмет</td><td><b>There is</b> a shop near my house. — Рядом с домом есть магазин.</td></tr>
+ <tr><td>много</td><td><b>There are</b> two hotels in this street. — На этой улице два отеля.</td></tr>
+ <tr><td>отрицание</td><td>There isn't a problem. / There aren't any questions.</td></tr>
+ <tr><td>вопрос</td><td><b>Is there</b> a restaurant near here? — Здесь рядом есть ресторан?</td></tr>
+ </table>
+ <p class="small muted">Не путай: <b>There is a key on the table</b> (сообщаем, что ключ там есть) и <b>The key is on the table</b> (мы уже знаем про ключ, говорим, где он).</p>`},
+{h:'Как объяснить дорогу',
+ html:`<div class="ex"><div class="e">Go straight, then turn left. It's next to the hotel.</div><div class="r">Идите прямо, потом поверните налево. Это рядом с отелем.</div></div>
+ <div class="ex"><div class="e">— Excuse me, where is the station? — It's not far, about ten minutes.</div><div class="r">— Извините, где вокзал? — Недалеко, минут десять.</div></div>
+ <p class="small muted"><b>Excuse me</b> — чтобы обратиться к незнакомому человеку. <b>Sorry</b> — чтобы извиниться за что-то. Их часто путают.</p>`}
+],
+ex:[
+ {t:'fill', q:'The keys are ___ the table.', o:['on','in','at'], a:0, ex:'На поверхности → on.'},
+ {t:'fill', q:'I am ___ work now.', o:['at','in','on'], a:0, ex:'at work — устойчивое выражение.'},
+ {t:'fill', q:'She lives ___ Moscow.', o:['in','at','on'], a:0, ex:'Города и страны → in.'},
+ {t:'fill', q:'The meeting is ___ Monday.', o:['on','at','in'], a:0, ex:'Дни недели → on.'},
+ {t:'fill', q:'___ a shop near my house.', o:['There is','There are','It is'], a:0},
+ {t:'fill', q:'___ two hotels in this street.', o:['There are','There is','It is'], a:0},
+ {t:'choice', q:'Как обратиться к незнакомому человеку на улице?', o:['Excuse me','Sorry me','Hello you'], a:0},
+ {t:'listen', en:'Is there a restaurant near here?', o:['Здесь рядом есть ресторан?','Где этот ресторан?','Ресторан далеко'], a:0},
+ {t:'listen', en:'Go straight and turn left', o:['Идите прямо и поверните налево','Поверните направо и идите','Идите назад к отелю'], a:0},
+ {t:'listen', en:'The office is next to the station', o:['Офис рядом с вокзалом','Офис далеко от вокзала','Вокзал за офисом'], a:0},
+ {t:'build', ru:'Рядом с моим домом есть магазин.', en:'There is a shop near my house'},
+ {t:'build', ru:'Ключи на столе.', en:'The keys are on the table'},
+ {t:'tr', ru:'Я сейчас на работе.', en:"I'm at work now", alts:['i am at work now']},
+ {t:'tr', ru:'Где вокзал?', en:'Where is the station', alts:['where is the station?',"where's the station"]},
+ {t:'tr', ru:'Это недалеко.', en:'It is not far', alts:["it's not far",'it isn\'t far']}
+]
+},
+
+{
+id:'s1l10', stage:1, title:'Can: умею, могу, можно', goal:'Говорить о возможностях и вежливо просить',
+words:[
+ {en:'can', ru:'мочь, уметь', tr:'кэн'},
+ {en:"can't", ru:'не могу, не умею', tr:'кант'},
+ {en:'to drive', ru:'водить машину', tr:'ту драйв'},
+ {en:'to swim', ru:'плавать', tr:'ту суим'},
+ {en:'to cook', ru:'готовить', tr:'ту кук'},
+ {en:'to send', ru:'отправлять', tr:'ту сэнд'},
+ {en:'to check', ru:'проверять', tr:'ту чек'},
+ {en:'to pay', ru:'платить', tr:'ту пэй'},
+ {en:'to wait', ru:'ждать', tr:'ту уэйт'},
+ {en:'to open', ru:'открывать', tr:'ту ОУ-пн'},
+ {en:'to close', ru:'закрывать', tr:'ту клоуз'},
+ {en:'to try', ru:'пробовать, пытаться', tr:'ту трай'},
+ {en:'to use', ru:'использовать', tr:'ту юз'},
+ {en:'to see', ru:'видеть', tr:'ту си'},
+ {en:'to give', ru:'давать', tr:'ту гив'},
+ {en:'to take', ru:'брать', tr:'ту тэйк'},
+ {en:'a little', ru:'немного', tr:'э ЛИ-тл'},
+ {en:'well', ru:'хорошо (как?)', tr:'уэл'},
+ {en:'maybe', ru:'может быть', tr:'МЭЙ-би'},
+ {en:'later', ru:'позже', tr:'ЛЭЙ-тэ'},
+ {en:'a message', ru:'сообщение', tr:'э МЭ-сидж'},
+ {en:'an email', ru:'электронное письмо', tr:'эн И-мэйл'},
+ {en:'help', ru:'помощь', tr:'хэлп'}
+],
+grammar:[
+{h:'Can — самый удобный глагол в языке',
+ html:`<p>Он не меняется вообще: ни по лицам, ни по числам. Никаких -s. И следующий глагол ставится <b>без частицы to</b>.</p>
+ <table>
+ <tr><td>I can</td><td>I can drive. — Я умею водить.</td></tr>
+ <tr><td>he can</td><td>He can help. — Он может помочь. (не «he cans», не «can to help»)</td></tr>
+ <tr><td>отрицание</td><td>I can't swim. — Я не умею плавать.</td></tr>
+ <tr><td>вопрос</td><td>Can you help me? — Можешь мне помочь? (просто ставим can вперёд, без do)</td></tr>
+ </table>
+ <p class="small muted">Произношение: в британском <b>can't</b> звучит «кант», в американском «кэнт». А can в быстрой речи почти проглатывается — «кн».</p>`},
+{h:'Три значения can',
+ html:`<table>
+ <tr><td>умение</td><td>I can speak English a little. — Я немного говорю по-английски.</td></tr>
+ <tr><td>возможность</td><td>We can start now. — Мы можем начать сейчас.</td></tr>
+ <tr><td>просьба / разрешение</td><td>Can I pay by card? — Можно оплатить картой?</td></tr>
+ </table>`},
+{h:'Вежливость: can → could',
+ html:`<p>Одно слово превращает требование в вежливую просьбу. В деловом общении используй <b>could</b> почти всегда.</p>
+ <div class="ex"><div class="e">Can you send the price? → <b>Could</b> you send the price, please?</div><div class="r">Пришли цену → Не могли бы вы прислать цену, пожалуйста?</div></div>
+ <div class="ex"><div class="e">Could you check this, please? — Не могли бы вы это проверить?</div><div class="r">Could I ask a question? — Можно задать вопрос?</div></div>
+ <p class="small muted"><b>please</b> ставится в конец фразы (или после could you). Английская вежливость держится на трёх словах: please, thank you, sorry — не экономь на них, их отсутствие звучит грубо.</p>`}
+],
+ex:[
+ {t:'fill', q:'I ___ drive a car.', o:['can','can to','cans'], a:0},
+ {t:'fill', q:'He ___ swim.', o:['can','cans','can to'], a:0, ex:'can не меняется для he/she/it.'},
+ {t:'fill', q:'___ you help me?', o:['Can','Do can','Are'], a:0},
+ {t:'fill', q:"I ___ come today. (не могу)", o:["can't",'not can','don\'t can'], a:0},
+ {t:'choice', q:'Где ошибка?', o:['She can to help.','She can help.','Can she help?'], a:0, ex:'После can частица to не нужна.'},
+ {t:'choice', q:'Самый вежливый вариант просьбы:', o:['Could you send it, please?','Send it.','Can you send it?'], a:0},
+ {t:'choice', q:'«Я немного говорю по-английски» — это…', o:['I can speak English a little','I speak little English can','I can a little English'], a:0},
+ {t:'listen', en:'Can I pay by card?', o:['Можно оплатить картой?','Сколько это стоит?','У вас есть карта?'], a:0},
+ {t:'listen', en:'Could you send me an email?', o:['Не могли бы вы прислать мне письмо?','Я отправлю вам письмо','Вы получили письмо?'], a:0},
+ {t:'listen', en:"I can't come today", o:['Я не могу прийти сегодня','Я приду сегодня','Я пришёл поздно'], a:0},
+ {t:'build', ru:'Ты можешь мне помочь?', en:'Can you help me'},
+ {t:'build', ru:'Я не умею плавать.', en:"I can't swim"},
+ {t:'tr', ru:'Можно оплатить картой?', en:'Can I pay by card', alts:['can i pay by card?','could i pay by card']},
+ {t:'tr', ru:'Не могли бы вы подождать, пожалуйста?', en:'Could you wait, please', alts:['could you wait please','can you wait please']},
+ {t:'tr', ru:'Я немного говорю по-английски.', en:'I can speak English a little', alts:['i speak a little english','i can speak a little english']}
+]
+},
+
+{
+id:'s1l11', stage:1, title:'Описываем людей и вещи', goal:'Сравнивать, оценивать и поддерживать small talk',
+words:[
+ {en:'good', ru:'хороший', tr:'гуд'},
+ {en:'better', ru:'лучше', tr:'БЭ-тэ'},
+ {en:'the best', ru:'самый лучший', tr:'зэ бэст'},
+ {en:'worse', ru:'хуже', tr:'уёос'},
+ {en:'bigger', ru:'больше', tr:'БИ-гэ'},
+ {en:'cheaper', ru:'дешевле', tr:'ЧИ-пэ'},
+ {en:'more expensive', ru:'дороже', tr:'моо икс-ПЭН-сив'},
+ {en:'than', ru:'чем (при сравнении)', tr:'зэн'},
+ {en:'young', ru:'молодой', tr:'янг'},
+ {en:'tall', ru:'высокий (о человеке)', tr:'тоол'},
+ {en:'kind', ru:'добрый', tr:'кайнд'},
+ {en:'smart', ru:'умный', tr:'смаат'},
+ {en:'funny', ru:'смешной, весёлый', tr:'ФА-ни'},
+ {en:'serious', ru:'серьёзный', tr:'СИЭ-риэс'},
+ {en:'difficult', ru:'сложный, трудный', tr:'ДИ-фи-калт'},
+ {en:'easy', ru:'лёгкий, простой', tr:'И-зи'},
+ {en:'important', ru:'важный', tr:'им-ПОО-тэнт'},
+ {en:'interesting', ru:'интересный', tr:'ИН-трэс-тинг'},
+ {en:'boring', ru:'скучный', tr:'БОО-ринг'},
+ {en:'fast', ru:'быстрый; быстро', tr:'фаст'},
+ {en:'slow', ru:'медленный', tr:'слоу'},
+ {en:'too', ru:'слишком; тоже', tr:'ту'},
+ {en:'really', ru:'действительно, очень', tr:'РИЭ-ли'},
+ {en:'a bit', ru:'чуть-чуть', tr:'э бит'}
+],
+grammar:[
+{h:'Сравнение: короткие слова + er, длинные + more',
+ html:`<table>
+ <tr><td>1 слог → + er</td><td>big → bigg<b>er</b>, cheap → cheap<b>er</b>, fast → fast<b>er</b>, old → old<b>er</b></td></tr>
+ <tr><td>y → ier</td><td>easy → eas<b>ier</b>, funny → funn<b>ier</b>, busy → bus<b>ier</b></td></tr>
+ <tr><td>длинные → more</td><td><b>more</b> expensive, <b>more</b> interesting, <b>more</b> important</td></tr>
+ <tr><td>исключения</td><td>good → <b>better</b>, bad → <b>worse</b>, far → <b>further</b></td></tr>
+ </table>
+ <p>«Чем» — это <b>than</b>:</p>
+ <div class="ex"><div class="e">This laptop is cheaper than that one. — Этот ноутбук дешевле того.</div><div class="r">English is easier than Chinese. — Английский проще китайского.</div></div>`},
+{h:'Превосходная степень: the + est / the most',
+ html:`<table>
+ <tr><td>короткие</td><td>the bigg<b>est</b> — самый большой, the cheap<b>est</b> — самый дешёвый</td></tr>
+ <tr><td>длинные</td><td>the <b>most</b> expensive — самый дорогой, the <b>most</b> important — самый важный</td></tr>
+ <tr><td>исключения</td><td>good → the <b>best</b>, bad → the <b>worst</b></td></tr>
+ </table>
+ <p class="small muted">Артикль <b>the</b> обязателен: самый — значит единственный такой, собеседник понимает какой.</p>`},
+{h:'Усилители: very, really, too, a bit',
+ html:`<table>
+ <tr><td>very / really</td><td>очень: It's very important. It's really good.</td></tr>
+ <tr><td>too</td><td><b>слишком</b> (негативно!): It's too expensive. — Это слишком дорого.</td></tr>
+ <tr><td>a bit</td><td>немного: It's a bit difficult. — Немного сложновато.</td></tr>
+ </table>
+ <p class="small muted">Частая ошибка: <b>too</b> ≠ «очень». «It's too good» значит «это чересчур хорошо», а не похвалу. Хвалишь — говори very good.</p>`},
+{h:'Small talk — то, чем начинается любой разговор',
+ html:`<div class="ex"><div class="e">— How are you? — I'm fine, thanks. And you?</div><div class="r">Ритуал. Отвечают коротко и возвращают вопрос — это обязательная часть.</div></div>
+ <div class="ex"><div class="e">— How was your day? — Good, thanks. A bit busy.</div><div class="r">— Как прошёл день? — Хорошо, спасибо. Немного загруженно.</div></div>
+ <div class="ex"><div class="e">— Nice weather today! — Yes, it's really beautiful.</div><div class="r">Погода — универсальная тема для начала разговора у англичан.</div></div>`}
+],
+ex:[
+ {t:'choice', q:'Сравнительная форма от «cheap»', o:['cheaper','more cheap','cheapest'], a:0},
+ {t:'choice', q:'Сравнительная форма от «expensive»', o:['more expensive','expensiver','expensivest'], a:0, ex:'Длинное слово → more.'},
+ {t:'choice', q:'Сравнительная форма от «good»', o:['better','gooder','more good'], a:0},
+ {t:'choice', q:'Как сказать «самый лучший»?', o:['the best','the goodest','more best'], a:0},
+ {t:'fill', q:'This laptop is cheaper ___ that one.', o:['than','then','that'], a:0},
+ {t:'fill', q:'English is ___ than Chinese.', o:['easier','more easy','easyer'], a:0},
+ {t:'fill', q:"It's ___ expensive, I can't buy it. (слишком)", o:['too','very','really'], a:0},
+ {t:'listen', en:'This is more expensive than that', o:['Это дороже того','Это дешевле того','Это самое дорогое'], a:0},
+ {t:'listen', en:"It's a bit difficult for me", o:['Для меня это немного сложно','Для меня это очень легко','Это слишком сложно'], a:0},
+ {t:'listen', en:'How was your day?', o:['Как прошёл день?','Какой сегодня день?','Ты сегодня работал?'], a:0},
+ {t:'build', ru:'Этот ноутбук дешевле.', en:'This laptop is cheaper'},
+ {t:'build', ru:'Это самая важная вещь.', en:'This is the most important thing'},
+ {t:'tr', ru:'Это слишком дорого.', en:'It is too expensive', alts:["it's too expensive"]},
+ {t:'tr', ru:'Английский проще, чем китайский.', en:'English is easier than Chinese', alts:['english is easier than chinese.']},
+ {t:'tr', ru:'Хорошо, спасибо. А ты?', en:"I'm fine, thanks. And you?", alts:["i'm fine thanks and you",'fine thanks and you','i am fine thanks and you']}
+]
+},
+
+{
+id:'s1l12', stage:1, title:'Итог этапа: реальные диалоги', goal:'Собрать всё вместе и провести первые настоящие разговоры',
+words:[
+ {en:'Good morning', ru:'Доброе утро', tr:'гуд МОО-нинг'},
+ {en:'Good evening', ru:'Добрый вечер', tr:'гуд ИВ-нинг'},
+ {en:'Goodbye', ru:'До свидания', tr:'гуд-БАЙ'},
+ {en:'See you later', ru:'До встречи', tr:'си ю ЛЭЙ-тэ'},
+ {en:'Excuse me', ru:'Извините (обратиться)', tr:'икс-КЬЮЗ ми'},
+ {en:"You're welcome", ru:'Пожалуйста (в ответ на спасибо)', tr:'ёо УЭЛ-кэм'},
+ {en:'a menu', ru:'меню', tr:'э МЭ-нью'},
+ {en:'a bill', ru:'счёт (в кафе)', tr:'э бил'},
+ {en:'coffee', ru:'кофе', tr:'КО-фи'},
+ {en:'tea', ru:'чай', tr:'ти'},
+ {en:'a table for two', ru:'столик на двоих', tr:'э ТЭЙ-бл фо ту'},
+ {en:'to order', ru:'заказывать', tr:'ту ОО-дэ'},
+ {en:'to book', ru:'бронировать', tr:'ту бук'},
+ {en:'a discount', ru:'скидка', tr:'э ДИС-каунт'},
+ {en:'a delivery', ru:'доставка', tr:'э ди-ЛИ-вэ-ри'},
+ {en:'an order', ru:'заказ', tr:'эн ОО-дэ'},
+ {en:'a supplier', ru:'поставщик', tr:'э сэ-ПЛАЙ-э'},
+ {en:'a client', ru:'клиент', tr:'э КЛАЙ-энт'},
+ {en:'a meeting', ru:'встреча, созвон', tr:'э МИ-тинг'},
+ {en:'Let me check', ru:'Дайте я проверю', tr:'лэт ми чек'},
+ {en:'No problem', ru:'Без проблем', tr:'ноу ПРОБ-лэм'},
+ {en:'Just a moment', ru:'Одну минуту', tr:'джаст э МОУ-мэнт'}
+],
+grammar:[
+{h:'Диалог 1. Знакомство',
+ html:`<div class="ex"><div class="e">— Hello! I'm Nikolay. Nice to meet you.</div><div class="r">— Привет! Я Николай. Приятно познакомиться.</div></div>
+ <div class="ex"><div class="e">— Nice to meet you too. Where are you from?</div><div class="r">— Мне тоже. Откуда вы?</div></div>
+ <div class="ex"><div class="e">— I'm from Russia. And you?</div><div class="r">— Я из России. А вы?</div></div>
+ <div class="ex"><div class="e">— I'm from Turkey. What do you do?</div><div class="r">— Я из Турции. Чем занимаетесь? (это стандартный вопрос о профессии)</div></div>
+ <div class="ex"><div class="e">— I sell clothes online. I have a small company.</div><div class="r">— Я продаю одежду онлайн. У меня небольшая компания.</div></div>`},
+{h:'Диалог 2. Кафе',
+ html:`<div class="ex"><div class="e">— Good evening. A table for two, please.</div><div class="r">— Добрый вечер. Столик на двоих, пожалуйста.</div></div>
+ <div class="ex"><div class="e">— Of course. Here is the menu.</div><div class="r">— Конечно. Вот меню.</div></div>
+ <div class="ex"><div class="e">— Can I have a coffee, please?</div><div class="r">— Можно мне кофе? — <b>Can I have…</b> это универсальная формула заказа чего угодно.</div></div>
+ <div class="ex"><div class="e">— Anything else? — No, thank you. Can I have the bill, please?</div><div class="r">— Что-нибудь ещё? — Нет, спасибо. Счёт, пожалуйста.</div></div>`},
+{h:'Диалог 3. Работа с поставщиком',
+ html:`<div class="ex"><div class="e">— Hello! I have a question about the price.</div><div class="r">— Здравствуйте! У меня вопрос по цене.</div></div>
+ <div class="ex"><div class="e">— Sure. How many boxes do you need?</div><div class="r">— Конечно. Сколько коробок вам нужно?</div></div>
+ <div class="ex"><div class="e">— I need fifty. Do you have a discount?</div><div class="r">— Мне нужно пятьдесят. У вас есть скидка?</div></div>
+ <div class="ex"><div class="e">— Let me check. Yes, we can give you five percent.</div><div class="r">— Дайте проверю. Да, можем дать пять процентов.</div></div>
+ <div class="ex"><div class="e">— Great. Could you send me the price list, please?</div><div class="r">— Отлично. Не могли бы вы прислать прайс-лист?</div></div>`},
+{h:'Что ты уже умеешь',
+ html:`<p>За 12 уроков ты прошёл всё ядро языка:</p>
+ <table>
+ <tr><td>be</td><td>am / is / are — кто ты, какой ты, где ты</td></tr>
+ <tr><td>have</td><td>что у тебя есть</td></tr>
+ <tr><td>Present Simple</td><td>что ты делаешь обычно + do / does для вопросов</td></tr>
+ <tr><td>can</td><td>что ты умеешь и о чём просишь</td></tr>
+ <tr><td>there is/are</td><td>что где находится</td></tr>
+ <tr><td>~300 слов</td><td>покрывают большую часть бытовых ситуаций</td></tr>
+ </table>
+ <p><b>Это уровень, на котором уже можно объясниться</b> в кафе, в отеле, в переписке с поставщиком. Не идеально — но понятно. Дальше растёт точность и скорость.</p>
+ <p class="small muted">Следующий шаг: не бросай повторения. Слова из этих уроков будут возвращаться неделями — именно это превращает «узнаю» в «помню».</p>`}
+],
+ex:[
+ {t:'choice', q:'Как заказать кофе?', o:['Can I have a coffee, please?','I want coffee.','Give me coffee.'], a:0, ex:'Can I have — вежливая универсальная формула.'},
+ {t:'choice', q:'«What do you do?» — это вопрос о…', o:['профессии','планах на сегодня','самочувствии'], a:0},
+ {t:'choice', q:'Как ответить на «Thank you»?', o:["You're welcome",'Please','No problem for you'], a:0},
+ {t:'choice', q:'Как попросить счёт?', o:['Can I have the bill, please?','Give bill.','I want pay now.'], a:0},
+ {t:'fill', q:'___ many boxes do you need?', o:['How','What','Which'], a:0},
+ {t:'fill', q:'___ you send me the price list?', o:['Could','Do','Are'], a:0},
+ {t:'fill', q:'I ___ a small company.', o:['have','has','am'], a:0},
+ {t:'listen', en:'Do you have a discount?', o:['У вас есть скидка?','Сколько это стоит?','Вы принимаете карты?'], a:0},
+ {t:'listen', en:'Could you send me the price list?', o:['Не могли бы вы прислать прайс-лист?','Я отправил вам прайс','Какая у вас цена?'], a:0},
+ {t:'listen', en:'A table for two, please', o:['Столик на двоих, пожалуйста','Счёт, пожалуйста','Два кофе, пожалуйста'], a:0},
+ {t:'listen', en:'Where are you from?', o:['Откуда вы?','Куда вы едете?','Кто вы?'], a:0},
+ {t:'build', ru:'Можно мне кофе, пожалуйста?', en:'Can I have a coffee please'},
+ {t:'build', ru:'У меня вопрос по цене.', en:'I have a question about the price'},
+ {t:'build', ru:'Сколько коробок вам нужно?', en:'How many boxes do you need'},
+ {t:'tr', ru:'Приятно познакомиться.', en:'Nice to meet you', alts:['nice to meet you too']},
+ {t:'tr', ru:'Я продаю одежду онлайн.', en:'I sell clothes online', alts:['i sell clothes online.']},
+ {t:'tr', ru:'У вас есть скидка?', en:'Do you have a discount', alts:['do you have a discount?','have you got a discount']},
+ {t:'tr', ru:'Одну минуту, пожалуйста.', en:'Just a moment, please', alts:['just a moment please','one moment please']}
+]
+}
+
+];
+
+/* ============================================================
+   СОСТОЯНИЕ И ХРАНИЛИЩЕ
+============================================================ */
+const KEY = 'engfast_v1';
+const DEF = {
+  v:1,
+  lessons:{},               // id -> {done, simplified, score, ts}
+  srs:{},                   // en -> {ru, tr, ef, int, reps, due, lapses}
+  streak:{last:null, n:0},
+  stats:{sessions:0, answers:0, correct:0},
+  cfg:{rate:0.85, voice:null, plan:60}
+};
+const clone = o => typeof structuredClone==='function' ? structuredClone(o) : JSON.parse(JSON.stringify(o));
+let S = load();
+
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return clone(DEF);
+    const o = JSON.parse(raw);
+    return Object.assign(clone(DEF), o);
+  }catch(e){ return clone(DEF); }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function today(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function daysBetween(a,b){ return Math.round((new Date(b)-new Date(a))/86400000); }
+
+function touchStreak(){
+  const t = today();
+  if(S.streak.last === t) return;
+  if(S.streak.last && daysBetween(S.streak.last, t) === 1) S.streak.n++;
+  else S.streak.n = 1;
+  S.streak.last = t; save();
+}
+
+/* ============================================================
+   ОЗВУЧКА (встроенный синтез речи браузера)
+============================================================ */
+let VOICES = [], VOICE = null;
+function initVoices(){
+  if(!('speechSynthesis' in window)) return;
+  VOICES = speechSynthesis.getVoices().filter(v=>/^en(-|_)/i.test(v.lang));
+  if(!VOICES.length) return;
+  const saved = VOICES.find(v=>v.name===S.cfg.voice);
+  VOICE = saved || VOICES.find(v=>/en-GB/i.test(v.lang)) || VOICES.find(v=>/en-US/i.test(v.lang)) || VOICES[0];
+}
+if('speechSynthesis' in window){
+  initVoices();
+  speechSynthesis.onvoiceschanged = ()=>{ initVoices(); };
+}
+/* iOS/Safari не дают говорить, пока пользователь не коснулся экрана.
+   Первое же касание «разблокирует» синтез речи беззвучной фразой. */
+let SPEECH_OK = false;
+function unlockSpeech(){
+  if(SPEECH_OK || !('speechSynthesis' in window)) return;
+  try{
+    const u = new SpeechSynthesisUtterance(' ');
+    u.volume = 0;
+    speechSynthesis.speak(u);
+    SPEECH_OK = true;
+    if(!VOICES.length) initVoices();
+  }catch(e){}
+}
+document.addEventListener('touchstart', unlockSpeech, {passive:true});
+document.addEventListener('click', unlockSpeech);
+
+function speak(text, rate){
+  if(!('speechSynthesis' in window)) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text).replace(/_+/g,' '));
+    if(VOICE) u.voice = VOICE;
+    u.lang = VOICE ? VOICE.lang : 'en-US';
+    u.rate = rate || S.cfg.rate;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ============================================================
+   SRS — интервальные повторения (алгоритм SM-2)
+============================================================ */
+function addToSrs(w){
+  if(S.srs[w.en]) { S.srs[w.en].ru = w.ru; S.srs[w.en].tr = w.tr; return; }
+  S.srs[w.en] = {ru:w.ru, tr:w.tr, ef:2.5, int:0, reps:0, due:Date.now(), lapses:0};
+}
+function gradeCard(en, q){        // q: 0 не помню, 3 трудно, 4 знаю, 5 легко
+  const c = S.srs[en]; if(!c) return;
+  if(q < 3){
+    c.reps = 0; c.int = 0; c.lapses++;
+    c.due = Date.now() + 6*60*1000;             // через 6 минут в этой же сессии
+  }else{
+    c.reps++;
+    if(c.reps === 1) c.int = 1;
+    else if(c.reps === 2) c.int = 3;
+    else c.int = Math.round(c.int * c.ef);
+    c.ef = Math.max(1.3, c.ef + (0.1 - (5-q)*(0.08 + (5-q)*0.02)));
+    c.due = Date.now() + c.int*86400000;
+  }
+  save();
+}
+function dueCards(){
+  const now = Date.now();
+  return Object.entries(S.srs).filter(([,c])=>c.due <= now).map(([en,c])=>({en,...c}));
+}
+function knownCount(){ return Object.values(S.srs).filter(c=>c.reps>=2).length; }
+
+/* ============================================================
+   УТИЛИТЫ
+============================================================ */
+const $ = s=>document.querySelector(s);
+const el = (t,c,h)=>{ const e=document.createElement(t); if(c)e.className=c; if(h!==undefined)e.innerHTML=h; return e; };
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function norm(s){
+  return String(s).toLowerCase()
+    .replace(/[’`´]/g,"'")
+    .replace(/[.,!?;:"«»]/g,'')
+    .replace(/\s+/g,' ').trim();
+}
+function eqAnswer(user, right, alts){
+  const u = norm(user);
+  const variants = [right].concat(alts||[]).map(norm);
+  // допускаем разные формы сокращений
+  const expand = s=>s.replace(/i'm/g,'i am').replace(/you're/g,'you are').replace(/he's/g,'he is')
+    .replace(/she's/g,'she is').replace(/it's/g,'it is').replace(/we're/g,'we are')
+    .replace(/they're/g,'they are').replace(/isn't/g,'is not').replace(/aren't/g,'are not')
+    .replace(/don't/g,'do not').replace(/doesn't/g,'does not').replace(/can't/g,'cannot');
+  return variants.some(v => v===u || expand(v)===expand(u));
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function plural(n, a, b, c){ const m=n%100, k=n%10; if(m>=11&&m<=14)return c; if(k===1)return a; if(k>=2&&k<=4)return b; return c; }
+
+function lessonById(id){ return LESSONS.find(l=>l.id===id); }
+function isDone(id){ return !!(S.lessons[id] && S.lessons[id].done); }
+function nextLesson(){ return LESSONS.find(l=>!isDone(l.id)) || null; }
+function doneCount(){ return LESSONS.filter(l=>isDone(l.id)).length; }
+
+/* ============================================================
+   НАВИГАЦИЯ
+============================================================ */
+let VIEW = 'home';
+document.getElementById('tabs').addEventListener('click', e=>{
+  const b = e.target.closest('button[data-v]'); if(!b) return;
+  go(b.dataset.v);
+});
+function go(v){
+  VIEW = v;
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+  window.scrollTo(0,0);
+  render();
+}
+function setTabsVisible(on){ document.getElementById('tabs').classList.toggle('hide', !on); document.body.style.paddingBottom = on ? '78px' : '20px'; }
+
+function header(){
+  $('#pStreak').innerHTML = '🔥 <b>'+S.streak.n+'</b>';
+  $('#pWords').innerHTML = '📘 <b>'+Object.keys(S.srs).length+'</b>';
+}
+
+function render(){
+  header();
+  setTabsVisible(true);
+  const a = $('#app'); a.className='wrap fade'; a.innerHTML='';
+  if(VIEW==='home') viewHome(a);
+  else if(VIEW==='lessons') viewLessons(a);
+  else if(VIEW==='review') viewReview(a);
+  else if(VIEW==='stats') viewStats(a);
+  else viewSettings(a);
+}
+
+/* ============================================================
+   ЭКРАН «СЕГОДНЯ»
+============================================================ */
+function viewHome(a){
+  const due = dueCards().length;
+  const nx = nextLesson();
+  const total = LESSONS.length, done = doneCount();
+
+  a.appendChild(el('h1','', 'Сегодня'));
+
+  // план на день
+  const plan = el('div','card');
+  plan.innerHTML = `<div class="row" style="justify-content:space-between"><b>Сколько есть времени?</b><span class="small dim">план подстроится</span></div>`;
+  const btns = el('div','row wrap'); btns.style.marginTop='10px';
+  [[30,'30 мин'],[60,'1 час'],[120,'2 часа'],[180,'3 часа']].forEach(([m,label])=>{
+    const b = el('button','btn sm '+(S.cfg.plan===m?'':'ghost'), label);
+    b.onclick=()=>{ S.cfg.plan=m; save(); render(); };
+    btns.appendChild(b);
+  });
+  plan.appendChild(btns);
+
+  const rev = Math.min(due, 60);
+  const revMin = Math.ceil(rev*10/60);
+  const lessonsToday = Math.max(1, Math.floor((S.cfg.plan - revMin)/22));
+  const list = el('div','',`<hr class="sep"><div class="small muted">План на сегодня:</div>
+    <div style="margin-top:6px">${due? `🔁 Повторить <b>${rev}</b> ${plural(rev,'слово','слова','слов')} — ~${revMin} мин<br>`:''}
+    📚 Пройти <b>${Math.min(lessonsToday, total-done)}</b> ${plural(Math.min(lessonsToday,total-done),'урок','урока','уроков')} — ~${Math.min(lessonsToday,total-done)*20} мин</div>`);
+  plan.appendChild(list);
+  a.appendChild(plan);
+
+  // повторение
+  if(due){
+    const c = el('div','card');
+    c.innerHTML = `<h3>🔁 Повторение ждёт</h3><p class="muted small">${due} ${plural(due,'слово','слова','слов')} на грани забывания. Повторить их сейчас — это и есть главный секрет скорости.</p>`;
+    const b = el('button','btn','Повторить '+due+' '+plural(due,'слово','слова','слов'));
+    b.onclick=()=>startReview();
+    c.appendChild(b); a.appendChild(c);
+  }
+
+  // следующий урок
+  const c2 = el('div','card');
+  if(nx){
+    const st = STAGES[nx.stage];
+    c2.innerHTML = `<div class="tag new">Следующий урок</div>
+      <h3 style="margin-top:8px">${esc(nx.title)}</h3>
+      <p class="muted small">${esc(nx.goal)}</p>
+      <p class="dim small">${esc(st.name)} · ${nx.words.length} новых слов · ${nx.ex.length} упражнений</p>`;
+    const b = el('button','btn','Начать урок');
+    b.onclick=()=>startLesson(nx.id, false);
+    c2.appendChild(b);
+    const b2 = el('button','btn ghost','Начать в упрощённом режиме');
+    b2.style.marginTop='8px';
+    b2.onclick=()=>startLesson(nx.id, true);
+    c2.appendChild(b2);
+  }else{
+    c2.innerHTML = `<h3>Все доступные уроки пройдены 🎉</h3><p class="muted small">Следующие этапы будут добавлены в этот же файл — прогресс не потеряется. Пока держи темп на повторениях.</p>`;
+  }
+  a.appendChild(c2);
+
+  // прогресс
+  const p = el('div','card tight');
+  p.innerHTML = `<div class="row small" style="justify-content:space-between;margin-bottom:8px">
+    <span class="muted">Прогресс курса</span><b>${done} / ${total}</b></div>
+    <div class="bar"><i style="width:${total?done/total*100:0}%"></i></div>`;
+  a.appendChild(p);
+}
+
+/* ============================================================
+   ЭКРАН «УРОКИ»
+============================================================ */
+function viewLessons(a){
+  a.appendChild(el('h1','','Уроки'));
+  let cur = -1;
+  LESSONS.forEach((l,i)=>{
+    if(l.stage!==cur){
+      cur = l.stage;
+      const st = STAGES[cur];
+      const h = el('div','stage-h', `<b>${esc(st.name)}</b><div class="ln"></div>`);
+      a.appendChild(h);
+    }
+    const done = isDone(l.id);
+    const sc = done && S.lessons[l.id].score!=null ? Math.round(S.lessons[l.id].score*100)+'%' : '';
+    const card = el('div','lescard'+(done?' done':''));
+    card.innerHTML = `<div class="num">${done?'✓':(i+1)}</div>
+      <div class="t"><b>${esc(l.title)}</b><span>${l.words.length} слов · ${l.ex.length} упражнений ${sc?' · '+sc:''}</span></div>
+      <div class="dim">›</div>`;
+    card.onclick=()=>startLesson(l.id, false);
+    a.appendChild(card);
+  });
+  const soon = el('div','card tight',`<p class="small dim" style="margin:0">Этапы 2–5 будут дописаны в этот же файл. Прогресс и выученные слова сохранятся.</p>`);
+  a.appendChild(soon);
+}
+
+/* ============================================================
+   ПРОХОЖДЕНИЕ УРОКА
+============================================================ */
+let L = null;  // текущая сессия урока
+
+function startLesson(id, simplified){
+  const les = lessonById(id); if(!les) return;
+  L = {
+    les, simplified: !!simplified, step:'words', wi:0, gi:0, qi:0,
+    queue: buildQueue(les, simplified), right:0, total:0, wrong:[]
+  };
+  touchStreak();
+  S.stats.sessions++; save();
+  renderLesson();
+}
+function buildQueue(les, simplified){
+  let q = les.ex.slice();
+  if(simplified) q = q.filter(e=>['choice','fill','listen'].includes(e.t));
+  return q;
+}
+function lessonWords(){
+  const w = L.les.words;
+  return L.simplified ? w.slice(0, Math.max(6, Math.ceil(w.length*0.6))) : w;
+}
+
+function renderLesson(){
+  header(); setTabsVisible(false);
+  const a = $('#app'); a.className='wrap fade'; a.innerHTML='';
+
+  // шапка урока
+  const top = el('div','row', `<div style="flex:1;min-width:0">
+      <b>${esc(L.les.title)}</b> ${L.simplified?'<span class="tag simp">упрощённо</span>':''}
+      <div class="small dim">${esc(STAGES[L.les.stage].name)}</div></div>`);
+  const x = el('button','btn ghost sm','Выйти');
+  x.onclick=()=>{ if(confirm('Выйти из урока? Прогресс по этому уроку не сохранится.')){ L=null; go('home'); } };
+  top.appendChild(x);
+  a.appendChild(top);
+
+  const totalSteps = lessonWords().length + (L.simplified?1:L.les.grammar.length) + L.queue.length;
+  let curStep = 0;
+  if(L.step==='words') curStep = L.wi;
+  else if(L.step==='grammar') curStep = lessonWords().length + L.gi;
+  else curStep = lessonWords().length + (L.simplified?1:L.les.grammar.length) + L.qi;
+  const pb = el('div','bar thin'); pb.style.margin='12px 0 16px';
+  pb.innerHTML = `<i style="width:${Math.min(100, curStep/totalSteps*100)}%"></i>`;
+  a.appendChild(pb);
+
+  if(L.step==='words') stepWords(a);
+  else if(L.step==='grammar') stepGrammar(a);
+  else if(L.step==='ex') stepEx(a);
+  else stepDone(a);
+
+  // кнопка упрощения
+  if(!L.simplified && L.step!=='done'){
+    const s = el('div','center',''); s.style.marginTop='18px';
+    const b = el('span','link small','Слишком сложно — упростить урок');
+    b.onclick=()=>{
+      if(!confirm('Урок свернётся до ядра: меньше слов, только основное правило, простые упражнения. Остальное вернётся позже в повторениях. Упростить?')) return;
+      L.simplified = true; L.queue = buildQueue(L.les, true);
+      L.wi = Math.min(L.wi, lessonWords().length); L.gi=0; L.qi=0;
+      renderLesson();
+    };
+    s.appendChild(b); a.appendChild(s);
+  }
+}
+
+/* --- шаг 1: слова --- */
+function stepWords(a){
+  const ws = lessonWords();
+  const w = ws[L.wi];
+  if(!w){ L.step='grammar'; L.gi=0; return renderLesson(); }
+
+  const c = el('div','card center');
+  c.innerHTML = `<div class="small dim">Новое слово ${L.wi+1} из ${ws.length}</div>
+    <div class="big">${esc(w.en)}</div>
+    <div style="color:var(--warn);font-size:15px">[${esc(w.tr)}]</div>
+    <div class="muted" style="margin-top:10px;font-size:18px">${esc(w.ru)}</div>`;
+  const sp = el('button','btn ghost','🔊 Послушать');
+  sp.style.marginTop='14px';
+  sp.onclick=()=>speak(w.en);
+  c.appendChild(sp);
+  a.appendChild(c);
+  speak(w.en);
+
+  const nav = el('div','grid2');
+  const back = el('button','btn ghost','← Назад');
+  back.disabled = L.wi===0;
+  back.onclick=()=>{ L.wi--; renderLesson(); };
+  const next = el('button','btn', L.wi===ws.length-1 ? 'К грамматике →' : 'Дальше →');
+  next.onclick=()=>{ addToSrs(w); save(); L.wi++; renderLesson(); };
+  nav.appendChild(back); nav.appendChild(next);
+  a.appendChild(nav);
+
+  const all = el('div','card');
+  all.innerHTML = '<div class="small dim" style="margin-bottom:6px">Все слова урока</div>';
+  ws.forEach((x,i)=>{
+    const r = el('div','wordrow'+(i>L.wi?' dim':''));
+    r.innerHTML = `<div style="flex:1"><div class="en">${esc(x.en)}</div><div class="tr">[${esc(x.tr)}]</div><div class="ru">${esc(x.ru)}</div></div>`;
+    const b = el('button','spk','🔊'); b.onclick=()=>speak(x.en);
+    r.appendChild(b); all.appendChild(r);
+  });
+  a.appendChild(all);
+}
+
+/* --- шаг 2: грамматика --- */
+function stepGrammar(a){
+  const gs = L.simplified ? L.les.grammar.slice(0,1) : L.les.grammar;
+  const g = gs[L.gi];
+  if(!g){ L.step='ex'; L.qi=0; return renderLesson(); }
+
+  const c = el('div','gram');
+  c.innerHTML = `<h3>${g.h}</h3>${g.html}`;
+  a.appendChild(c);
+
+  // озвучить примеры из блока
+  const exs = c.querySelectorAll('.ex .e');
+  if(exs.length){
+    const b = el('button','btn ghost','🔊 Прослушать примеры');
+    b.onclick=()=>{ let i=0; const t=setInterval(()=>{ if(i>=exs.length){clearInterval(t);return;} speak(exs[i].textContent.split('—')[0]); i++; }, 2600); speak(exs[0].textContent.split('—')[0]); i=1; };
+    b.style.marginBottom='10px';
+    a.appendChild(b);
+  }
+
+  const nav = el('div','grid2');
+  const back = el('button','btn ghost','← Назад');
+  back.onclick=()=>{ if(L.gi>0){L.gi--;} else {L.step='words'; L.wi=Math.max(0,lessonWords().length-1);} renderLesson(); };
+  const next = el('button','btn', L.gi===gs.length-1 ? 'К упражнениям →' : 'Дальше →');
+  next.onclick=()=>{ L.gi++; renderLesson(); };
+  nav.appendChild(back); nav.appendChild(next);
+  a.appendChild(nav);
+}
+
+/* --- шаг 3: упражнения --- */
+function stepEx(a){
+  const q = L.queue[L.qi];
+  if(!q){ L.step='done'; return renderLesson(); }
+  a.appendChild(el('div','small dim','Упражнение '+(L.qi+1)+' из '+L.queue.length));
+  const box = el('div','card');
+  a.appendChild(box);
+  if(q.t==='choice' || q.t==='fill') exChoice(box, q);
+  else if(q.t==='listen') exListen(box, q);
+  else if(q.t==='build') exBuild(box, q);
+  else exType(box, q);
+}
+
+function answered(ok, box, q, correctText){
+  L.total++; S.stats.answers++;
+  if(ok){ L.right++; S.stats.correct++; }
+  else L.wrong.push(q);
+  save();
+  const fb = el('div','fb '+(ok?'ok':'bad'));
+  fb.innerHTML = ok
+    ? '✓ Верно'+(q.ex?' — '+q.ex:'')
+    : '✗ Правильно: <b>'+esc(correctText)+'</b>'+(q.ex?'<br>'+q.ex:'');
+  box.appendChild(fb);
+  const n = el('button','btn', L.qi===L.queue.length-1?'Завершить урок':'Дальше →');
+  n.onclick=()=>{ L.qi++; renderLesson(); };
+  box.appendChild(n);
+  if(!ok && (q.en||q.answerSpeak)) speak(q.en||q.answerSpeak);
+}
+
+function exChoice(box, q){
+  box.appendChild(el('h3','', esc(q.q).replace(/___/g,'<u style="color:var(--warn)">____</u>')));
+  const opts = [];
+  q.o.forEach((o,i)=>{
+    const b = el('button','opt', esc(o));
+    b.onclick=()=>{
+      if(box.dataset.ans) return; box.dataset.ans='1';
+      opts.forEach(x=>x.classList.add('dis'));
+      const ok = i===q.a;
+      b.classList.add(ok?'ok':'bad');
+      if(!ok) opts[q.a].classList.add('ok');
+      answered(ok, box, q, q.o[q.a]);
+    };
+    opts.push(b); box.appendChild(b);
+  });
+}
+
+function exListen(box, q){
+  box.appendChild(el('h3','','Прослушай и выбери перевод'));
+  const b = el('button','btn ghost','🔊 Прослушать ещё раз');
+  b.onclick=()=>speak(q.en);
+  b.style.marginBottom='14px';
+  box.appendChild(b);
+  const sl = el('button','btn ghost sm','🐢 Медленно');
+  sl.onclick=()=>speak(q.en, 0.55);
+  sl.style.margin='0 0 14px 8px';
+  box.appendChild(sl);
+  speak(q.en);
+  const opts=[];
+  q.o.forEach((o,i)=>{
+    const x = el('button','opt', esc(o));
+    x.onclick=()=>{
+      if(box.dataset.ans) return; box.dataset.ans='1';
+      opts.forEach(z=>z.classList.add('dis'));
+      const ok = i===q.a;
+      x.classList.add(ok?'ok':'bad');
+      if(!ok) opts[q.a].classList.add('ok');
+      const rev = el('div','small muted'); rev.innerHTML='Было сказано: <b>'+esc(q.en)+'</b>';
+      box.appendChild(rev);
+      answered(ok, box, q, q.o[q.a]);
+    };
+    opts.push(x); box.appendChild(x);
+  });
+}
+
+function exBuild(box, q){
+  box.appendChild(el('h3','','Собери предложение'));
+  box.appendChild(el('p','muted', esc(q.ru)));
+  const slot = el('div','slot'); box.appendChild(slot);
+  const bank = el('div','bank'); box.appendChild(bank);
+  const words = q.en.split(' ');
+  const picked = [];
+  const chips = shuffle(words).map((w,i)=>{
+    const c = el('button','chip', esc(w));
+    c.onclick=()=>{
+      if(c.classList.contains('used')||box.dataset.ans) return;
+      c.classList.add('used'); picked.push({w, c});
+      const s = el('button','chip', esc(w));
+      s.onclick=()=>{ if(box.dataset.ans) return; c.classList.remove('used'); s.remove(); const k=picked.findIndex(p=>p.c===c); if(k>=0)picked.splice(k,1); };
+      slot.appendChild(s);
+    };
+    bank.appendChild(c); return c;
+  });
+  const chk = el('button','btn','Проверить'); chk.style.marginTop='10px';
+  chk.onclick=()=>{
+    if(box.dataset.ans) return; box.dataset.ans='1';
+    const ok = norm(picked.map(p=>p.w).join(' ')) === norm(q.en);
+    chk.remove();
+    answered(ok, box, {...q, en:q.en}, q.en);
+  };
+  box.appendChild(chk);
+}
+
+function exType(box, q){
+  box.appendChild(el('h3','','Переведи на английский'));
+  box.appendChild(el('p','muted', esc(q.ru)));
+  const inp = el('input','txt'); inp.type='text'; inp.autocapitalize='none'; inp.autocomplete='off'; inp.spellcheck=false;
+  inp.placeholder='пиши здесь…';
+  box.appendChild(inp);
+  const chk = el('button','btn','Проверить'); chk.style.marginTop='10px';
+  const doCheck=()=>{
+    if(box.dataset.ans) return; box.dataset.ans='1';
+    const ok = eqAnswer(inp.value, q.en, q.alts);
+    inp.disabled=true; chk.remove();
+    answered(ok, box, q, q.en);
+  };
+  chk.onclick=doCheck;
+  inp.addEventListener('keydown', e=>{ if(e.key==='Enter') doCheck(); });
+  box.appendChild(chk);
+  setTimeout(()=>inp.focus(), 100);
+}
+
+/* --- шаг 4: итог --- */
+function stepDone(a){
+  const sc = L.total ? L.right/L.total : 1;
+  lessonWords().forEach(addToSrs);
+  S.lessons[L.les.id] = {done:true, simplified:L.simplified, score:sc, ts:Date.now()};
+  save();
+
+  const c = el('div','card center');
+  const emo = sc>=0.9?'🏆':sc>=0.7?'👍':'💪';
+  c.innerHTML = `<div style="font-size:44px">${emo}</div>
+    <h2>Урок пройден</h2>
+    <div class="big">${L.right} / ${L.total}</div>
+    <p class="muted small">${lessonWords().length} ${plural(lessonWords().length,'слово','слова','слов')} отправлено в тренажёр повторений. Они вернутся завтра — так работает память.</p>`;
+  if(sc < 0.7) c.innerHTML += `<p class="small" style="color:var(--warn)">Меньше 70% — не страшно. Пройди урок ещё раз через день, будет заметно легче.</p>`;
+  a.appendChild(c);
+
+  if(L.wrong.length){
+    const w = el('div','card');
+    w.innerHTML = '<h3>Разобрать ошибки</h3>';
+    L.wrong.forEach(q=>{
+      const line = q.en || q.o?.[q.a] || '';
+      const r = el('div','wordrow');
+      r.innerHTML = `<div style="flex:1"><div class="en">${esc(line)}</div><div class="ru">${esc(q.ru||q.q||'')}</div></div>`;
+      if(q.en){ const b=el('button','spk','🔊'); b.onclick=()=>speak(q.en); r.appendChild(b); }
+      w.appendChild(r);
+    });
+    a.appendChild(w);
+  }
+
+  const nx = nextLesson();
+  const g = el('div','grid2');
+  const b1 = el('button','btn ghost','На главную'); b1.onclick=()=>{ L=null; go('home'); };
+  const b2 = el('button','btn', nx?'Следующий урок →':'К повторению');
+  b2.onclick=()=>{ if(nx) startLesson(nx.id,false); else { L=null; startReview(); } };
+  g.appendChild(b1); g.appendChild(b2);
+  a.appendChild(g);
+}
+
+/* ============================================================
+   ТРЕНАЖЁР ПОВТОРЕНИЙ
+============================================================ */
+let R = null;
+function startReview(){
+  const cards = shuffle(dueCards()).slice(0,60);
+  if(!cards.length){ go('review'); return; }
+  touchStreak();
+  R = {cards, i:0, shown:false, right:0};
+  renderReview();
+}
+function renderReview(){
+  header(); setTabsVisible(false);
+  const a = $('#app'); a.className='wrap fade'; a.innerHTML='';
+  const c = R.cards[R.i];
+  if(!c){ return reviewDone(a); }
+
+  const top = el('div','row',`<div style="flex:1"><b>Повторение</b><div class="small dim">${R.i+1} из ${R.cards.length}</div></div>`);
+  const x = el('button','btn ghost sm','Выйти'); x.onclick=()=>{ R=null; go('home'); };
+  top.appendChild(x); a.appendChild(top);
+
+  const pb = el('div','bar thin'); pb.style.margin='12px 0 16px';
+  pb.innerHTML = `<i style="width:${R.i/R.cards.length*100}%"></i>`;
+  a.appendChild(pb);
+
+  const card = el('div','card center'); card.style.minHeight='190px';
+  card.innerHTML = `<div class="small dim">Как это переводится?</div><div class="big">${esc(c.en)}</div>`;
+  const sp = el('button','spk','🔊'); sp.style.margin='0 auto'; sp.onclick=()=>speak(c.en);
+  card.appendChild(sp);
+  if(R.shown){
+    card.innerHTML += `<div style="color:var(--warn);font-size:14px;margin-top:10px">[${esc(c.tr||'')}]</div>
+      <div style="font-size:20px;margin-top:6px">${esc(c.ru)}</div>`;
+  }
+  a.appendChild(card);
+  speak(c.en);
+
+  if(!R.shown){
+    const b = el('button','btn','Показать ответ');
+    b.onclick=()=>{ R.shown=true; renderReview(); };
+    a.appendChild(b);
+  }else{
+    a.appendChild(el('p','small dim center','Насколько легко вспомнилось? От этого зависит, когда слово придёт снова.'));
+    const g = el('div','grid2');
+    [['Не помню',0,'bad'],['Трудно',3,'warnb'],['Знаю',4,''],['Легко',5,'ok']].forEach(([t,q,cls])=>{
+      const b = el('button','btn '+cls, t);
+      b.onclick=()=>{ gradeCard(c.en,q); if(q>=4)R.right++; R.i++; R.shown=false; renderReview(); };
+      g.appendChild(b);
+    });
+    a.appendChild(g);
+  }
+}
+function reviewDone(a){
+  const c = el('div','card center');
+  c.innerHTML = `<div style="font-size:44px">✅</div><h2>Повторение закончено</h2>
+    <div class="big">${R.right} / ${R.cards.length}</div>
+    <p class="muted small">Слова, которые дались трудно, вернутся уже сегодня. Остальные — через несколько дней.</p>`;
+  a.appendChild(c);
+  const b = el('button','btn','На главную'); b.onclick=()=>{ R=null; go('home'); };
+  a.appendChild(b);
+}
+
+function viewReview(a){
+  const due = dueCards();
+  const all = Object.keys(S.srs).length;
+  a.appendChild(el('h1','','Повторение'));
+  const c = el('div','card');
+  c.innerHTML = `<div class="grid3">
+    <div class="stat"><b>${due.length}</b><span>ждут сейчас</span></div>
+    <div class="stat"><b>${all}</b><span>всего слов</span></div>
+    <div class="stat"><b>${knownCount()}</b><span>закрепились</span></div>
+  </div>`;
+  a.appendChild(c);
+
+  if(due.length){
+    const b = el('button','btn','Начать повторение ('+Math.min(due.length,60)+')');
+    b.onclick=()=>startReview();
+    a.appendChild(b);
+  }else if(all){
+    a.appendChild(el('div','card center','<p class="muted" style="margin:0">На сейчас всё повторено 👌<br><span class="small dim">Слова вернутся сами, когда придёт время. Иди проходить новый урок.</span></p>'));
+    const b = el('button','btn ghost','Тренировать всё равно');
+    b.onclick=()=>{ R={cards:shuffle(Object.entries(S.srs).map(([en,c])=>({en,...c}))).slice(0,20), i:0, shown:false, right:0}; renderReview(); };
+    a.appendChild(b);
+  }else{
+    a.appendChild(el('div','card center','<p class="muted" style="margin:0">Пока пусто. Пройди первый урок — слова появятся здесь автоматически.</p>'));
+  }
+
+  if(all){
+    const list = el('div','card');
+    list.innerHTML = '<h3>Мой словарь</h3>';
+    Object.entries(S.srs).sort((a,b)=>a[1].due-b[1].due).slice(0,200).forEach(([en,c])=>{
+      const d = c.due - Date.now();
+      const when = d<=0 ? 'сейчас' : d<86400000 ? 'сегодня' : Math.ceil(d/86400000)+' дн.';
+      const r = el('div','wordrow');
+      r.innerHTML = `<div style="flex:1"><div class="en">${esc(en)}</div><div class="ru">${esc(c.ru)}</div></div>
+        <div class="small dim" style="text-align:right">${when}<br>${'●'.repeat(Math.min(5,c.reps))||'○'}</div>`;
+      const b=el('button','spk','🔊'); b.onclick=()=>speak(en); r.insertBefore(b, r.firstChild);
+      list.appendChild(r);
+    });
+    a.appendChild(list);
+  }
+}
+
+/* ============================================================
+   ПРОГРЕСС
+============================================================ */
+function viewStats(a){
+  a.appendChild(el('h1','','Прогресс'));
+  const acc = S.stats.answers ? Math.round(S.stats.correct/S.stats.answers*100) : 0;
+  const c = el('div','card');
+  c.innerHTML = `<div class="grid3">
+    <div class="stat"><b>${S.streak.n}</b><span>дней подряд</span></div>
+    <div class="stat"><b>${Object.keys(S.srs).length}</b><span>слов в работе</span></div>
+    <div class="stat"><b>${acc}%</b><span>точность</span></div>
+  </div>`;
+  a.appendChild(c);
+
+  const total = LESSONS.length;
+  const st = el('div','card');
+  st.innerHTML = '<h3>По этапам</h3>';
+  STAGES.forEach(s=>{
+    const ls = LESSONS.filter(l=>l.stage===s.n);
+    if(!ls.length){
+      st.innerHTML += `<div class="small dim" style="margin:10px 0">${esc(s.name)} — в разработке</div>`;
+      return;
+    }
+    const d = ls.filter(l=>isDone(l.id)).length;
+    st.innerHTML += `<div class="row small" style="margin:12px 0 4px">
+      <span>${esc(s.name)}</span><b style="margin-left:auto">${d}/${ls.length}</b></div>
+      <div class="bar thin"><i style="width:${d/ls.length*100}%"></i></div>`;
+  });
+  a.appendChild(st);
+
+  const wc = knownCount();
+  const lvl = wc<100?'A0 — старт':wc<400?'A1 — начальный':wc<900?'A2 — базовый':wc<1800?'B1 — средний':'B2 — уверенный';
+  const l = el('div','card center');
+  l.innerHTML = `<div class="small dim">Ориентировочный уровень</div><div class="big">${lvl}</div>
+    <p class="small muted">Считается по числу закреплённых слов (${wc}). Это грубая оценка, но она честнее ощущений.</p>`;
+  a.appendChild(l);
+}
+
+/* ============================================================
+   НАСТРОЙКИ
+============================================================ */
+function viewSettings(a){
+  a.appendChild(el('h1','','Настройки'));
+
+  const v = el('div','card');
+  v.innerHTML = '<h3>Голос и скорость</h3>';
+  if(VOICES.length){
+    const sel = el('select','txt');
+    VOICES.forEach(x=>{ const o=el('option','',esc(x.name+' · '+x.lang)); o.value=x.name; if(VOICE&&VOICE.name===x.name)o.selected=true; sel.appendChild(o); });
+    sel.onchange=()=>{ VOICE = VOICES.find(x=>x.name===sel.value); S.cfg.voice=sel.value; save(); speak('This is my voice'); };
+    v.appendChild(sel);
+  }else{
+    v.appendChild(el('p','small muted','Английские голоса в системе не найдены. В Windows: Параметры → Время и язык → Речь → добавить English. В Chrome и Edge голоса обычно есть по умолчанию.'));
+  }
+  const rw = el('div','',`<div class="small muted" style="margin:12px 0 6px">Скорость речи: <b id="rv">${S.cfg.rate}</b></div>`);
+  const rng = document.createElement('input'); rng.type='range'; rng.min='0.5'; rng.max='1.2'; rng.step='0.05'; rng.value=S.cfg.rate; rng.style.width='100%';
+  rng.oninput=()=>{ S.cfg.rate=parseFloat(rng.value); document.getElementById('rv').textContent=S.cfg.rate; save(); };
+  rng.onchange=()=>speak('Hello, how are you?');
+  rw.appendChild(rng); v.appendChild(rw);
+  const t = el('button','btn ghost sm','🔊 Проверить звук'); t.onclick=()=>speak('Hello! My name is your English app.');
+  t.style.marginTop='10px'; v.appendChild(t);
+  a.appendChild(v);
+
+  const b = el('div','card');
+  b.innerHTML = '<h3>Перенос прогресса</h3><p class="small muted">Чтобы продолжить на другом устройстве: выгрузи файл здесь, перекинь на телефон и загрузи его там.</p>';
+  const g = el('div','grid2');
+  const ex = el('button','btn ghost','⬇ Выгрузить прогресс');
+  ex.onclick=()=>{
+    const blob = new Blob([JSON.stringify(S)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a2 = document.createElement('a'); a2.href=url; a2.download='english-progress-'+today()+'.json'; a2.click();
+    setTimeout(()=>URL.revokeObjectURL(url), 3000);
+  };
+  const imp = el('button','btn ghost','⬆ Загрузить прогресс');
+  const fi = document.createElement('input'); fi.type='file'; fi.accept='.json,application/json'; fi.style.display='none';
+  fi.onchange=()=>{
+    const f = fi.files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload=()=>{ try{ const o=JSON.parse(r.result); if(!o.srs&&!o.lessons) throw 0; S=Object.assign(structuredClone(DEF),o); save(); alert('Прогресс загружен.'); go('home'); }catch(e){ alert('Файл не подходит.'); } };
+    r.readAsText(f);
+  };
+  imp.onclick=()=>fi.click();
+  g.appendChild(ex); g.appendChild(imp); b.appendChild(g); b.appendChild(fi);
+  a.appendChild(b);
+
+  const h = el('div','card');
+  h.innerHTML = `<h3>Как заниматься, чтобы был результат</h3>
+   <p class="small muted" style="margin-bottom:8px">Порядок важнее длительности. Работающая схема:</p>
+   <div class="small">
+   <p><b>1. Сначала повторение, потом новое.</b> Каждый день начинай с вкладки «Повторение». Пропущенное повторение стоит дороже, чем пропущенный урок: забытое слово придётся учить заново.</p>
+   <p><b>2. Проговаривай вслух.</b> Молча пройденный урок даёт вдвое меньше. Слушай 🔊 и повторяй за голосом — язык должен привыкнуть к движениям.</p>
+   <p><b>3. Не бойся упрощать.</b> Кнопка «Слишком сложно» — не поражение. Лучше пройти урок наполовину и продолжить, чем застрять и бросить.</p>
+   <p><b>4. Каждый день, даже по 15 минут.</b> Семь дней по 20 минут дают больше, чем один раз по два часа.</p>
+   <p><b>5. Добавляй живой английский.</b> С третьей недели включай сериалы с английскими субтитрами и короткие ролики на YouTube. Понимать всё не нужно — 50% уже работает на тебя.</p>
+   </div>`;
+  a.appendChild(h);
+
+  const d = el('div','card');
+  d.innerHTML = '<h3>Сброс</h3><p class="small muted">Удалит прогресс, словарь и статистику. Отменить нельзя.</p>';
+  const rb = el('button','btn ghost','Сбросить всё');
+  rb.onclick=()=>{ if(confirm('Точно удалить весь прогресс?')){ localStorage.removeItem(KEY); S=structuredClone(DEF); go('home'); } };
+  d.appendChild(rb); a.appendChild(d);
+}
+
+/* ============================================================
+   СТАРТ
+============================================================ */
+render();
+</script>
+<script>
+/* Офлайн-режим: после первого открытия приложение работает без интернета */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
